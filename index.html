@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --orange: #D97638;
+      --orange-soft: #E8A574;
+      --charcoal: #2C2C2C;
+      --warm-gray: #4A4A4A;
+      --light-gray: #7A7A7A;
+      --off-white: #F7F7F7;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1C1C1C;
+      --bg-elevated: #242424;
+      --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7;
+      --text-secondary: #A8A8A8;
+      --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    [data-theme="light"] {
+      --bg: #F7F7F7;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C;
+      --text-secondary: #4A4A4A;
+      --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .font-display { font-family: 'Poppins', sans-serif; }
+    .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(28,28,28,0.85);
+      transition: background 0.3s;
+    }
+
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+
+    .nav-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--text-muted);
+      opacity: 0.35;
+      flex-shrink: 0;
+      margin: 0 24px 0 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      justify-content: space-evenly;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange-soft) !important;
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+
+    /* ─── Dark Mode Toggle ─── */
+    #theme-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    #theme-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 20px rgba(217,118,56,0.35);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding-top: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 48px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(32px, 3.8vw, 52px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      padding: 14px 28px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--orange-soft); transform: translateY(-2px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+
+    /* ─── Section commons ─── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    /* ─── 6-Tile Nav Grid ─── */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .tile {
+      background: var(--bg-elevated);
+      padding: 40px 36px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--orange);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tile:hover::after { width: 100%; }
+    .tile:hover { background: var(--bg-card); }
+
+    .tile-icon {
+      color: var(--orange);
+      margin-bottom: 4px;
+      display: flex;
+    }
+
+    .tile-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .tile-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .tile-arrow {
+      margin-top: auto;
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .tile:hover .tile-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tile-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(217,118,56,0.15);
+      color: var(--orange);
+      padding: 3px 8px;
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    /* ─── Subscribe Section ─── */
+    .subscribe-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 48px;
+    }
+
+    .subscribe-manifesto {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .subscribe-hook {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .subscribe-hook-cross {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .subscribe-manifesto-body {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .subscribe-12x {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .subscribe-12x span { color: var(--orange); }
+
+    .subscribe-tagline {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .subscribe-principles-link {
+      font-size: 13px;
+      color: var(--orange);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(217,118,56,0.3);
+      transition: border-color 0.2s;
+    }
+
+    .subscribe-principles-link:hover { border-color: var(--orange); }
+
+    /* 3-option grid */
+    .subscribe-options {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .sub-option {
+      background: var(--bg-card);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .sub-option-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .sub-option-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .sub-option-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .sub-option-how {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .sub-option-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sub-option-steps li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .sub-option-steps li .step-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+      width: 16px;
+    }
+
+    .sub-option-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .sub-option-note strong { font-style: normal; color: var(--text-secondary); }
+
+    .sub-option-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+
+    .sub-option-link:hover { gap: 8px; }
+
+    /* Email form inside option card */
+    .sub-email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-email-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 11px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sub-email-input::placeholder { color: var(--text-muted); }
+    .sub-email-input:focus { border-color: var(--orange); }
+
+    .sub-email-btn {
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-align: center;
+    }
+
+    .sub-email-btn:hover { background: var(--orange-soft); transform: translateY(-1px); }
+
+    .sub-bonus {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sub-bonus a { color: var(--orange); text-decoration: none; }
+
+    /* QR placeholder */
+    .sub-qr {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.3;
+      margin: 8px 0 16px;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-meta a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-meta a:hover { color: var(--orange); }
+
+    .footer-meta-divider {
+      width: 1px;
+      height: 12px;
+      background: var(--border);
+      opacity: 0.6;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.5s; }
+
+    /* Mobile */
+    @media (max-width: 800px) {
+      .subscribe-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero-inner { padding: 60px 24px; }
+      .section { padding: 72px 24px; }
+      .tile-grid { grid-template-columns: repeat(2, 1fr); }
+      .subscribe-section { padding: 64px 24px 80px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .subscribe-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .tile-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html">Work With Us</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- DARK MODE TOGGLE -->
+  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow fade-up">Practical wisdom for your digital &amp; financial life</p>
+        <h1 class="hero-title fade-up delay-1">Machines, Money &amp; Meaning</h1>
+        <p class="hero-subtitle fade-up delay-2">
+          Escape the broken system. Build real independence through technology, personal finance, and philosophy — for young professionals who think for themselves.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-TILE NAV SECTION -->
+  <section style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="section" style="padding-top:72px; padding-bottom:72px;">
+      <p class="section-label">Explore</p>
+      <h2 class="section-title" style="margin-bottom:40px;">Everything we cover</h2>
+      <div class="tile-grid">
+
+        <a href="articles.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
+          <div class="tile-name">Articles</div>
+          <div class="tile-desc">Deep dives on finance, technology, and philosophy. Practical, not preachy.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+        <a href="podcast.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+          <div class="tile-name">Podcast</div>
+          <div class="tile-desc">Solo episodes and expert interviews. Listen, read, or download.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+        <a href="guides.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+          <div class="tile-name">Practical Guides</div>
+          <div class="tile-badge">Preview</div>
+          <div class="tile-desc">Step-by-step frameworks for the most important decisions you'll make.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+        <a href="resources.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="13" y2="11"/></svg></div>
+          <div class="tile-name">Recommended Resources</div>
+          <div class="tile-desc">Vetted books, tools, and services we actually use and recommend.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+        <a href="work-with-us.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+          <div class="tile-name">Work With Us</div>
+          <div class="tile-desc">Consulting, advising, and speaking. River Beacon Consulting.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+        <a href="about.html" class="tile">
+          <div class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="tile-name">About</div>
+          <div class="tile-desc">Who we are, what we believe, and why we built this platform.</div>
+          <div class="tile-arrow">→</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE SECTION -->
+  <section id="subscribe" class="subscribe-section">
+
+    <!-- Manifesto -->
+    <div class="subscribe-manifesto">
+      <h2 class="subscribe-hook">
+        <span class="subscribe-hook-cross">No algorithm begging.</span><br>
+        No spam. No ads. No games.
+      </h2>
+      <p class="subscribe-12x">We reach out when it matters. <span>12 times a year. Max.</span></p>
+    </div>
+
+    <!-- 3 Options -->
+    <div class="subscribe-options">
+
+      <!-- Email -->
+      <div class="sub-option">
+        <div class="sub-option-title">Email</div>
+        <form class="sub-email-form" onsubmit="return false;">
+          <input type="email" class="sub-email-input" placeholder="your@email.com" />
+          <button class="sub-email-btn" type="submit">Join the list →</button>
+        </form>
+      </div>
+
+      <!-- Text -->
+      <div class="sub-option">
+        <div class="sub-option-title">Text</div>
+        <form class="sub-email-form" onsubmit="return false;">
+          <input type="tel" class="sub-email-input" placeholder="+1 (555) 000-0000" />
+          <button class="sub-email-btn" type="submit">Get texts →</button>
+        </form>
+      </div>
+
+      <!-- RSS -->
+      <div class="sub-option">
+        <div class="sub-option-title">RSS</div>
+        <div class="sub-option-desc">No algorithms. No tracking. No platform can take it away.</div>
+        <a href="#" class="sub-option-link">Get the feed →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">Machines, Money &amp; Meaning</div>
+      <div class="footer-meta">
+        <span>A production of River Beacon Consulting</span>
+        <div class="footer-meta-divider"></div>
+        <a href="mailto:team@machinesmoneymeaning.com">team@machinesmoneymeaning.com</a>
+        <div class="footer-meta-divider"></div>
+        <span>All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

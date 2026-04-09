@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles — Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --orange: #D97638;
+      --orange-soft: #E8A574;
+    }
+    [data-theme="dark"] {
+      --bg: #1C1C1C;
+      --bg-elevated: #242424;
+      --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7;
+      --text-secondary: #A8A8A8;
+      --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F7;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C;
+      --text-secondary: #4A4A4A;
+      --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(28,28,28,0.85);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+    .nav-sep { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.35; flex-shrink: 0; margin: 0 24px 0 20px; }
+    .nav-links { display: flex; align-items: center; flex: 1; justify-content: space-evenly; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--orange-soft) !important; transform: translateY(-1px); }
+
+    #theme-toggle {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 200;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
+
+    /* Page header */
+    .page-header {
+      padding-top: 64px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 48px 56px;
+    }
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--orange);
+    }
+    .page-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .page-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 48px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+    .filter-btn.active { background: rgba(217,118,56,0.08); }
+
+    /* Articles grid */
+    .articles-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 48px 100px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .article-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .article-card:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .article-card:active { transform: translateY(0); }
+    .article-thumb-wrap { position: relative; overflow: hidden; }
+    .article-thumb-wrap img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .article-card:hover .article-thumb-wrap img { transform: scale(1.04); }
+    .article-thumb-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(28,28,28,0.6));
+    }
+    .article-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .article-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .article-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .article-excerpt {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .article-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .article-meta-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      padding: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
+    .footer-brand span { color: var(--orange); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-credit { font-size: 12px; color: var(--text-muted); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .page-header-inner { padding: 56px 24px 40px; }
+      .filter-bar { padding: 24px; }
+      .articles-wrap { padding: 40px 24px 72px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html" class="active">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html">Work With Us</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="page-eyebrow fade-up">Written</p>
+      <h1 class="page-title fade-up delay-1">Articles</h1>
+      <p class="page-desc fade-up delay-2">Deep dives on finance, technology, and philosophy. Practical, not preachy.</p>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Finance</button>
+    <button class="filter-btn">Technology</button>
+    <button class="filter-btn">Philosophy</button>
+  </div>
+
+  <!-- ARTICLES GRID -->
+  <div class="articles-wrap">
+    <div class="articles-grid">
+
+      <a href="article-ai-thought-partner.html" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/E8A574?text=Technology" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Technology</span>
+          <h3 class="article-title">AI Should Be A Thought-Partner That Makes You Think More, Not Less</h3>
+          <p class="article-excerpt">People are using AI completely wrong. Here's the counterintuitive truth about staying the thought leader while AI becomes your partner.</p>
+          <div class="article-meta">
+            <span>Apr 7, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>12 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/D97638?text=Finance" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Finance</span>
+          <h3 class="article-title">Why Your 401(k) Is a Lie — And What to Do Instead</h3>
+          <p class="article-excerpt">The retirement industry has sold you a story. Here's the math they don't want you to run, and three alternatives actually worth your paycheck.</p>
+          <div class="article-meta">
+            <span>Mar 28, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>8 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/E8A574?text=Technology" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Technology</span>
+          <h3 class="article-title">The AI Tools Actually Worth Paying For in 2026</h3>
+          <p class="article-excerpt">After testing 40+ tools over six months, only a handful changed how we actually work. Here's what survived the cut — and why the rest are noise.</p>
+          <div class="article-meta">
+            <span>Mar 22, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>11 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/7A7A7A?text=Philosophy" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Philosophy</span>
+          <h3 class="article-title">Stoicism for the Modern Professional: Ancient Wisdom, Real Results</h3>
+          <p class="article-excerpt">Marcus Aurelius wasn't writing for historians. He was writing for you. Here's how the Stoic operating system maps to your actual life in 2026.</p>
+          <div class="article-meta">
+            <span>Mar 15, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>13 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/1C1C1C/D97638?text=Finance" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Finance</span>
+          <h3 class="article-title">Building a Second Income Stream Before 30: The Realistic Framework</h3>
+          <p class="article-excerpt">Not dropshipping. Not crypto. A first-principles look at how to build durable side income that doesn't require 80-hour weeks or magical thinking.</p>
+          <div class="article-meta">
+            <span>Mar 10, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>10 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/E8A574?text=Technology" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Technology</span>
+          <h3 class="article-title">Digital Minimalism: How to Win Back Your Attention</h3>
+          <p class="article-excerpt">Your phone is engineered to colonize your mind. The good news: the antidotes are simpler than you think, and they work from day one.</p>
+          <div class="article-meta">
+            <span>Mar 4, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>9 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-card" tabindex="0">
+        <div class="article-thumb-wrap">
+          <img src="https://placehold.co/600x338/2C2C2C/7A7A7A?text=Philosophy" alt="Article thumbnail" />
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Philosophy</span>
+          <h3 class="article-title">The Ownership Society: Why Renting Your Life Is Costing You</h3>
+          <p class="article-excerpt">From housing to software subscriptions to career dependencies — the quiet cost of not owning things, and a path toward genuine independence.</p>
+          <div class="article-meta">
+            <span>Feb 26, 2026</span>
+            <span class="article-meta-dot"></span>
+            <span>12 min read</span>
+            <span class="article-meta-dot"></span>
+            <span style="color:var(--orange)">Listen ▶</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div style="text-align:center; margin-top:56px;">
+      <button class="btn-secondary">Load More Articles →</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
+    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

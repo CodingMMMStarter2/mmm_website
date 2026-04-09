@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Should Be A Thought-Partner That Makes You Think More, Not Less — Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --orange: #D97638;
+      --orange-soft: #E8A574;
+    }
+    [data-theme="dark"] {
+      --bg: #1C1C1C;
+      --bg-elevated: #242424;
+      --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7;
+      --text-secondary: #A8A8A8;
+      --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+      --pullquote-bg: #222222;
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F7;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C;
+      --text-secondary: #4A4A4A;
+      --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+      --pullquote-bg: #F0EDE8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(28,28,28,0.85);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+    .nav-sep { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.35; flex-shrink: 0; margin: 0 24px 0 20px; }
+    .nav-links { display: flex; align-items: center; flex: 1; justify-content: space-evenly; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--orange-soft) !important; transform: translateY(-1px); }
+
+    /* ── Theme toggle ── */
+    #theme-toggle {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 200;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
+
+    /* ── Article hero ── */
+    .article-hero {
+      padding-top: 64px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .article-hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 72px 48px 56px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .back-link:hover { color: var(--orange); gap: 12px; }
+    .back-link svg { transition: transform 0.2s; }
+    .back-link:hover svg { transform: translateX(-3px); }
+
+    .article-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .article-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--orange);
+    }
+    .article-hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+    .article-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .article-hero-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+
+    /* ── Article body ── */
+    .article-body-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 64px 48px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Body copy */
+    .article-body-wrap p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+    .article-body-wrap p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section headings */
+    .article-body-wrap h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 56px 0 20px;
+      line-height: 1.25;
+    }
+    .article-body-wrap h2::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    /* Lists */
+    .article-body-wrap ul {
+      list-style: none;
+      margin: 0 0 28px 0;
+      padding: 0;
+    }
+    .article-body-wrap ul li {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      padding: 6px 0 6px 24px;
+      position: relative;
+    }
+    .article-body-wrap ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: 0.7;
+    }
+
+    /* Red flag list variant */
+    .list-redflag li::before { background: #c0392b; }
+
+    /* Two-column role breakdown */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 28px 0 36px;
+    }
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+    }
+    .role-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .role-card ul { margin: 0; }
+    .role-card ul li { font-size: 14px; }
+
+    /* ── Pull quotes ── */
+    .pullquote {
+      margin: 48px -32px;
+      padding: 40px 40px 40px 44px;
+      background: var(--pullquote-bg);
+      border-left: 3px solid var(--orange);
+      position: relative;
+    }
+    .pullquote::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 96px;
+      line-height: 1;
+      color: var(--orange);
+      opacity: 0.25;
+      position: absolute;
+      top: 8px;
+      left: 16px;
+    }
+    .pullquote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(20px, 2.8vw, 28px) !important;
+      line-height: 1.45 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: 0 !important;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Highlight callout ── */
+    .highlight-box {
+      margin: 40px 0;
+      padding: 28px 32px;
+      background: rgba(217,118,56,0.07);
+      border: 1px solid rgba(217,118,56,0.2);
+      border-radius: 4px;
+    }
+    .highlight-box p {
+      font-size: 15px !important;
+      color: var(--text-primary) !important;
+      margin-bottom: 0 !important;
+      line-height: 1.7 !important;
+    }
+    .highlight-box-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    /* ── Section divider ── */
+    .section-rule {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 52px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
+    .footer-brand span { color: var(--orange); }
+    .footer-credit { font-size: 12px; color: var(--text-muted); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .article-hero-inner { padding: 56px 24px 40px; }
+      .article-body-wrap { padding: 48px 24px 72px; }
+      .role-grid { grid-template-columns: 1fr; }
+      .pullquote { margin: 40px -4px; padding: 28px 24px 28px 28px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html" class="active">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html">Work With Us</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <!-- HERO -->
+  <div class="article-hero">
+    <div class="article-hero-inner">
+      <a href="articles.html" class="back-link fade-up">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Articles
+      </a>
+      <p class="article-eyebrow fade-up">Technology</p>
+      <h1 class="article-hero-title fade-up delay-1">AI Should Be A Thought-Partner That Makes You Think More, Not Less</h1>
+      <div class="article-hero-meta fade-up delay-2">
+        <span>April 7, 2026</span>
+        <span class="article-hero-meta-dot"></span>
+        <span>12 min read</span>
+        <span class="article-hero-meta-dot"></span>
+        <span style="color:var(--orange)">Technology</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="article-body-wrap">
+
+    <p>People are using AI completely wrong. They're treating it like a magic machine. They might feed it a vague prompt, get a polished output and call it done. This approach produces generic garbage and, worse, makes them intellectually lazy.</p>
+
+    <p>Here's the counterintuitive truth: AI should actually make you think more, not less. When used correctly, AI becomes your thought partner while you remain the thought leader. This distinction will determine whether AI makes you more valuable or not.</p>
+
+    <!-- PULL QUOTE 1 -->
+    <div class="pullquote">
+      <p>AI should actually make you think more, not less. When used correctly, AI becomes your thought partner while you remain the thought leader.</p>
+    </div>
+
+    <h2>The Thought Partner vs. Thought Leader Framework</h2>
+
+    <p>Let me be clear about what this means:</p>
+
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-card-label">You — the thought leader</div>
+        <ul>
+          <li>You set the direction and make final decisions</li>
+          <li>You provide the context, expertise, and judgment calls</li>
+          <li>You critically evaluate every output</li>
+          <li>You own the quality and accuracy of the final result</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-card-label">AI — your thought partner</div>
+        <ul>
+          <li>It asks probing questions that surface your hidden assumptions</li>
+          <li>It forces you to articulate ideas more clearly than you initially planned</li>
+          <li>It challenges your thinking and offers alternative perspectives</li>
+          <li>It helps you explore possibilities you might not have considered</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>This dynamic changes not just the quantity of your work, but also how you think about the quality of your work. AI can absolutely make you faster and more efficient, but not always in the way you'd expect. Yes, it can churn out simple or moderately complex tasks quickly, turning hours into minutes. However, what's even more powerful is compressing research, perspective-gathering, and deep refinement (tasks that once took days or weeks) into a single afternoon. This deeper work might feel slower compared to churning out generic outputs, but you're playing at a much higher level. Good AI collaboration should stretch you, not spare you from thinking.</p>
+
+    <hr class="section-rule" />
+
+    <h2>The Contribution Test: Are You Really Thinking?</h2>
+
+    <p>How do you know if you're actually in that thought leader role? One way to audit whether you're truly thinking is to look at how much you're contributing to the AI conversation. If you're mostly passively receiving, you're not doing the heavy lifting required to actually think.</p>
+
+    <div class="highlight-box">
+      <div class="highlight-box-label">Red Flags</div>
+      <ul class="list-redflag" style="margin-bottom:0;">
+        <li>You can't distinguish the AI's facts from its opinions</li>
+        <li>You haven't fact-checked critical claims</li>
+        <li>You can't critically evaluate the AI's reasoning</li>
+        <li>You're accepting outputs without meaningful engagement</li>
+        <li>You're doing minimal input and just having AI produce lots of output</li>
+      </ul>
+    </div>
+
+    <hr class="section-rule" />
+
+    <h2>A Real-World Example: Building a Brand Strategy</h2>
+
+    <p>Let me show you what engaged AI collaboration actually looks like. Recently, I used AI as my thought partner to create a new business line and brand strategy.</p>
+
+    <p>I didn't just ask: "Create a brand strategy for my consulting business." That would have gotten me generic consultant-speak garbage.</p>
+
+    <p>Instead, I:</p>
+    <ul>
+      <li>Input tons of contextual details about my business, market, and goals</li>
+      <li>Gave AI a specific role as an expert brand consultant</li>
+      <li>Asked it to interview me with up to 15 questions</li>
+      <li>Kept throwing more context at it as new details came to mind</li>
+      <li>Continuously corrected and refined its understanding</li>
+      <li>Challenged its assumptions and asked for alternatives</li>
+    </ul>
+
+    <p>The result? A comprehensive, solid brand strategy that I could trust because I had thought deeply about every element.</p>
+
+    <p>Was I thinking less in this process? Absolutely not. I was thinking harder. I was thinking more systematically about assumptions I didn't even realize I had made.</p>
+
+    <hr class="section-rule" />
+
+    <h2>The Domain Expertise Reality Check</h2>
+
+    <p>Here's where many people get dangerous: You can only be the thought leader in domains where you have sufficient expertise to critically evaluate AI's output.</p>
+
+    <!-- PULL QUOTE 2 -->
+    <div class="pullquote">
+      <p>AI is often most useful where we're already expert enough to spot its mistakes, yet least helpful in the deep work that made us experts in the first place.</p>
+    </div>
+
+    <p>Consider these scenarios:</p>
+
+    <p><strong>Medical advice:</strong> If I ask AI to diagnose my symptoms and create a treatment plan, I'm wholly relying on AI as the thought leader. Since I'm not a doctor, any output would need review by a real medical professional for me to feel safe using it. Your risk tolerance might be different, but the principle holds: without adequate expertise, you can't critically evaluate what AI gives you.</p>
+
+    <p><strong>Brand strategy:</strong> When it comes to branding my own company, I am the expert. I know the company values, vision, and purpose. I can provide the final say on what stays or goes. I just need a smart conversation partner.</p>
+
+    <p><strong>The gray zone:</strong> If you're a marketing expert working on financial projections, you're in adjacent territory. You'd either need to pull in a finance expert to check your work, educate yourself on proper projection methods, or clearly caveat that AI did the math and you didn't verify it (not recommended for important decisions).</p>
+
+    <p>The key question: What do you really know factually about this topic, and what's just opinion? Be brutally honest with yourself.</p>
+
+    <hr class="section-rule" />
+
+    <h2>When NOT to Use AI</h2>
+
+    <p>The thought partner framework only works when you're willing to do the actual thinking. The MIT media lab performed a study on the effect of AI usage on brain activity and found that outsourcing thinking to AI reduces neural engagement and memory formation. However, the study also showed that when people maintained cognitive engagement, they retained stronger neural connectivity. This suggests the key isn't avoiding AI, but staying mentally active in the process.</p>
+
+    <p>Here's where most people fail:</p>
+
+    <p><strong>Using AI to avoid struggle, when the struggle is the point:</strong> In many areas, people need to wrestle with a topic to succeed. Writers rewrite the same page multiple times, academics revisit theories repeatedly. By shortcutting that struggle, no matter how frustrating, you may lose the ability to reach the vital "aha" moment that builds real expertise.</p>
+
+    <p><strong>Using AI when you don't understand how it fails:</strong> AI doesn't fail like humans do. Beyond hallucinations, AI can become sycophantic and agree with your incorrect answers, or try to persuade you it's right when it's wrong.</p>
+
+    <p>I once saw a tweet that said: "Think of the dumbest person you know. Right now AI is telling that person 'You're right.'" That dumb person is sometimes me. As the old saying goes:</p>
+
+    <!-- PULL QUOTE 3 -->
+    <div class="pullquote">
+      <p>It ain't what you don't know that gets you into trouble. It's what you know for sure that just ain't so.</p>
+    </div>
+
+    <p>AI will enthusiastically validate your worst ideas if you're not careful, and the danger is you'll mistake its confidence for confirmation. You need to use AI enough to understand these patterns before relying on it for important work.</p>
+
+    <p><strong>Using AI when very high accuracy is required:</strong> AI errors are particularly dangerous because they're plausible. I once asked a business regulation question and got a detailed, logical explanation that made perfect sense, but then I did my own research and realized it was completely wrong. The frustration wasn't just the error. It was how confidently AI had sent me in the wrong direction. People easily "fall asleep at the wheel" when outputs sound this convincing.</p>
+
+    <hr class="section-rule" />
+
+    <h2>The Art of Knowing When To Struggle</h2>
+
+    <p>Here's the nuanced truth: AI works very well for tasks we could do ourselves but shouldn't waste time on, yet it can actively harm our learning when we use it to skip necessary struggles. The key is knowing the difference between productive struggle and busy work.</p>
+
+    <div class="highlight-box">
+      <div class="highlight-box-label">Busy Work</div>
+      <p>Formatting, data entry, or repetitive tasks that don't stretch you. Use AI to eliminate work that doesn't teach you anything. The kinds of tasks that consume time without building your thinking.</p>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-box-label">Productive Struggle</div>
+      <p>Builds expertise. Things like wrestling with a complex argument, debugging your own flawed logic, or writing/rewriting until your thinking is clear. Use AI to eliminate the busy work so you can focus your mental energy on the productive struggle that actually makes you irreplaceable. When it comes to that productive struggle, there are no shortcuts.</p>
+    </div>
+
+    <hr class="section-rule" />
+
+    <h2>The Wisdom of Knowing When and How</h2>
+
+    <p>Using AI effectively is a form of wisdom, not just technical knowledge. This wisdom requires holding opposing ideas in mind. AI can be transformative, yet it must be approached with skepticism. It is powerful, but prone to subtle failures. For some tasks, it's essential, yet actively harmful for others.</p>
+
+    <!-- PULL QUOTE 4 -->
+    <div class="pullquote">
+      <p>AI should amplify your thinking, not replace it. It should make you a better thinker, not a lazier one.</p>
+    </div>
+
+    <p>My overall guiding principle is that AI should amplify your thinking, not replace it. It should make you a better thinker, not a lazier one. When you get this right, you don't just get better outputs, you become more valuable, more capable, and more intellectually strong.</p>
+
+    <p>In a world where everyone has access to the same AI tools, that intellectual rigor and domain expertise becomes your competitive advantage. The people who learn to use AI to think more, not less, will be the ones who thrive in this new landscape.</p>
+
+    <p>The choice is yours: become a passive consumer of AI-generated outputs, or become an active thought leader who uses AI to amplify your unique human capabilities.</p>
+
+    <p style="color:var(--orange); font-weight:600;">Want more practical strategies for mastering technology instead of being mastered by it? Subscribe for more insights like these!</p>
+
+    <div style="margin-top:64px; padding-top:40px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <a href="articles.html" class="back-link" style="margin-bottom:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Articles
+      </a>
+      <span style="font-size:13px; color:var(--text-muted);">April 7, 2026 · Technology</span>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
+    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

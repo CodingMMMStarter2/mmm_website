@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --orange: #D97638; --orange-soft: #E8A574; }
+    [data-theme="dark"] {
+      --bg: #1C1C1C; --bg-elevated: #242424; --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7; --text-secondary: #A8A8A8; --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F7; --bg-elevated: #FFFFFF; --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C; --text-secondary: #4A4A4A; --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg); color: var(--text-primary);
+      line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 48px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(28,28,28,0.85); transition: background 0.3s;
+    }
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+    .nav-logo { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--text-primary); text-decoration: none; }
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+    .nav-sep { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.35; flex-shrink: 0; margin: 0 24px 0 20px; }
+    .nav-links { display: flex; align-items: center; flex: 1; justify-content: space-evenly; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta { background: var(--orange); color: #fff !important; padding: 8px 20px; border-radius: 3px; transition: background 0.2s, transform 0.15s !important; }
+    .nav-cta:hover { background: var(--orange-soft) !important; transform: translateY(-1px); }
+
+    #theme-toggle {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
+
+    .page-header { padding-top: 64px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+    .page-header-inner { max-width: 1200px; margin: 0 auto; padding: 72px 48px 56px; }
+    .page-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .page-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--orange); }
+    .page-title { font-family: 'Poppins', sans-serif; font-size: clamp(28px, 4vw, 52px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--text-primary); margin-bottom: 16px; }
+    .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 580px; line-height: 1.7; }
+
+    .content-wrap { max-width: 860px; margin: 0 auto; padding: 72px 48px 100px; }
+
+    /* Problem statement */
+    .problem-block {
+      border-left: 3px solid var(--orange);
+      padding: 24px 28px;
+      background: var(--bg-elevated);
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 64px;
+    }
+    .problem-block p { font-size: 15px; color: var(--text-secondary); line-height: 1.75; }
+    .problem-block p + p { margin-top: 12px; }
+
+    /* Section */
+    .principles-section { margin-bottom: 56px; }
+
+    .section-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Principle rows */
+    .principle {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 0 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .principle:last-child { border-bottom: none; }
+
+    .principle-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 12px;
+      color: var(--orange); padding-top: 3px;
+    }
+
+    .principle-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600; font-size: 15px;
+      letter-spacing: -0.01em; color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .principle-desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+    }
+
+    footer {
+      padding: 48px; max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
+    .footer-credit { font-size: 12px; color: var(--text-muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; } .nav-links { display: none; }
+      .page-header-inner { padding: 56px 24px 40px; }
+      .content-wrap { padding: 48px 24px 72px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html">Work With Us</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="page-eyebrow fade-up">Our principles</p>
+      <h1 class="page-title fade-up delay-1">How We Deliver Content<br>— and Why It's Different</h1>
+      <p class="page-desc fade-up delay-2">These principles guide how we create, communicate, and build a relationship with you based on trust, value, and respect.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="problem-block">
+      <p>The internet has some serious problems: censorship, shadow banning, demonetization, AI slop, endless ads, spam, doom scrolling, rage baiting.</p>
+      <p>The platforms that were supposed to connect us now extract value from every interaction. They don't inform us, they addict us. They don't empower creators, they control them. We are trying to do things differently.</p>
+    </div>
+
+    <!-- How We Create Content -->
+    <div class="principles-section">
+      <div class="section-heading">How We Create Content</div>
+
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <div>
+          <div class="principle-title">Less is More</div>
+          <div class="principle-desc">We don't produce content for the algorithm or to stay relevant — we create only when we have something new and meaningful to share.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <div>
+          <div class="principle-title">Timeless Over Trending</div>
+          <div class="principle-desc">We focus on protocols (not platforms), principles (not people), and policy (not politicians) — because what lasts is systems, not personalities or trends.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <div>
+          <div class="principle-title">Simplicity and Practicality</div>
+          <div class="principle-desc">We break down complicated topics into simple, actionable principles — because complexity is the enemy of execution and the purpose of knowledge is action.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">04</div>
+        <div>
+          <div class="principle-title">Optimism Over Fear</div>
+          <div class="principle-desc">Our approach is positive, practical, and logical — not fear-mongering, doom-scrolling, or rage-baiting.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">05</div>
+        <div>
+          <div class="principle-title">Built to Last</div>
+          <div class="principle-desc">We're not optimizing for this month's metrics or chasing viral moments — we're building something that compounds over years.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How We Communicate -->
+    <div class="principles-section">
+      <div class="section-heading">How We Communicate</div>
+
+      <div class="principle">
+        <div class="principle-num">06</div>
+        <div>
+          <div class="principle-title">We Respect Your Attention</div>
+          <div class="principle-desc">We'll reach out a maximum of 12 times per year — because if your content is meaningful, you don't need to spam people to stay relevant.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">07</div>
+        <div>
+          <div class="principle-title">Community, Not Just Audience</div>
+          <div class="principle-desc">We value dialogue and contribution, not just one-way broadcast. Boosts, comments, and engagement shape what we create.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">08</div>
+        <div>
+          <div class="principle-title">You Control the Connection</div>
+          <div class="principle-desc">Email, RSS, Fountain, or Nostr — you choose how to connect, and no platform can deplatform you or censor our relationship.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How We Make Money -->
+    <div class="principles-section">
+      <div class="section-heading">How We Make Money — and Keep Our Independence</div>
+
+      <div class="principle">
+        <div class="principle-num">09</div>
+        <div>
+          <div class="principle-title">Information Is Free</div>
+          <div class="principle-desc">All our articles, podcasts, and guides are free — because knowledge shouldn't be paywalled or gatekept.</div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">10</div>
+        <div>
+          <div class="principle-title">Honest Monetization</div>
+          <div class="principle-desc">We sustain our work through consulting services, voluntary support (value-for-value), and transparent affiliate links for products we actually use — not ads or sponsored content.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
+    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

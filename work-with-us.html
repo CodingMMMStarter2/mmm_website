@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work With Us — Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --orange: #D97638; --orange-soft: #E8A574; }
+    [data-theme="dark"] {
+      --bg: #1C1C1C; --bg-elevated: #242424; --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7; --text-secondary: #A8A8A8; --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F7; --bg-elevated: #FFFFFF; --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C; --text-secondary: #4A4A4A; --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-primary); line-height: 1.7; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 48px; height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); background: rgba(28,28,28,0.85); transition: background 0.3s; }
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+    .nav-logo { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--text-primary); text-decoration: none; }
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+    .nav-sep { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.35; flex-shrink: 0; margin: 0 24px 0 20px; }
+    .nav-links { display: flex; align-items: center; flex: 1; justify-content: space-evenly; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta { background: var(--orange); color: #fff !important; padding: 8px 20px; border-radius: 3px; transition: background 0.2s, transform 0.15s !important; }
+    .nav-cta:hover { background: var(--orange-soft) !important; transform: translateY(-1px); }
+    #theme-toggle { position: fixed; bottom: 24px; right: 24px; z-index: 200; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
+
+    .page-header { padding-top: 64px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+    .page-header-inner { max-width: 1200px; margin: 0 auto; padding: 72px 48px 56px; }
+    .page-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .page-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--orange); }
+    .page-title { font-family: 'Poppins', sans-serif; font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--text-primary); margin-bottom: 16px; }
+    .page-desc { font-size: 17px; color: var(--text-secondary); max-width: 520px; line-height: 1.7; }
+
+    .content-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px 100px; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 80px; }
+    .service-card { background: var(--bg-elevated); padding: 40px 36px; position: relative; overflow: hidden; transition: background 0.2s; }
+    .service-card:hover { background: var(--bg-card); }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--orange); transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .service-card:hover::after { width: 100%; }
+    .service-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+    .service-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 12px; }
+    .service-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .service-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .service-bullets li { font-size: 13px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 10px; }
+    .service-bullets li::before { content: '—'; color: var(--orange); flex-shrink: 0; margin-top: 1px; }
+
+    /* Why section */
+    .why-section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 80px; padding-bottom: 80px; border-bottom: 1px solid var(--border); }
+    .why-text {}
+    .why-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+    .why-title { font-family: 'Poppins', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 20px; line-height: 1.2; }
+    .why-body { font-size: 15px; color: var(--text-secondary); line-height: 1.8; }
+    .why-body p + p { margin-top: 16px; }
+    .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stat-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 4px; padding: 28px; }
+    .stat-number { font-family: 'Poppins', sans-serif; font-size: 36px; font-weight: 800; color: var(--orange); letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Contact */
+    .contact-section { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; padding: 56px; }
+    .contact-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+    .contact-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; display: block; }
+    .contact-title { font-family: 'Poppins', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 16px; }
+    .contact-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 36px; }
+    .contact-email {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px;
+      color: var(--orange); text-decoration: none;
+      border: 1px solid rgba(217,118,56,0.3); padding: 14px 28px; border-radius: 3px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .contact-email:hover { background: rgba(217,118,56,0.08); border-color: var(--orange); transform: translateY(-2px); }
+    .contact-note { font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+
+    footer { padding: 48px; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
+    .footer-brand span { color: var(--orange); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-credit { font-size: 12px; color: var(--text-muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; } .nav-links { display: none; }
+      .page-header-inner { padding: 56px 24px 40px; }
+      .content-wrap { padding: 48px 24px 72px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-section { grid-template-columns: 1fr; gap: 48px; }
+      .why-stats { grid-template-columns: 1fr 1fr; }
+      .contact-section { padding: 36px 24px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html" class="active">Work With Us</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="page-eyebrow fade-up">River Beacon Consulting</p>
+      <h1 class="page-title fade-up delay-1">Work With Us</h1>
+      <p class="page-desc fade-up delay-2">We advise individuals and organizations on technology strategy, personal finance systems, and building for long-term independence.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- Services -->
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="service-icon">◎</span>
+        <div class="service-name">1:1 Advisory</div>
+        <div class="service-desc">Personalized sessions for professionals navigating career transitions, financial decisions, or building a second income stream.</div>
+        <ul class="service-bullets">
+          <li>90-minute deep-dive sessions</li>
+          <li>Financial architecture review</li>
+          <li>Career optionality mapping</li>
+          <li>Technology stack audit</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">◈</span>
+        <div class="service-name">Organizational Consulting</div>
+        <div class="service-desc">For teams and companies looking to integrate AI tools thoughtfully, or build internal financial literacy programs.</div>
+        <ul class="service-bullets">
+          <li>AI readiness assessments</li>
+          <li>Tool adoption strategy</li>
+          <li>Financial wellness programs</li>
+          <li>Workshop facilitation</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">✦</span>
+        <div class="service-name">Speaking</div>
+        <div class="service-desc">Keynotes and panels on the intersection of technology, financial independence, and purposeful work — for conferences and company events.</div>
+        <ul class="service-bullets">
+          <li>Keynote presentations</li>
+          <li>Panel moderation</li>
+          <li>Workshop sessions</li>
+          <li>Podcast guest appearances</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Why section -->
+    <div class="why-section">
+      <div class="why-text">
+        <p class="why-label">Our Approach</p>
+        <h2 class="why-title">We don't sell you answers. We help you build better questions.</h2>
+        <div class="why-body">
+          <p>River Beacon Consulting was founded on a simple premise: most advice in the finance and technology space is either too abstract to act on, or too prescriptive to fit your actual life.</p>
+          <p>Our work is grounded in first principles. We help you understand the underlying logic of the decisions you're facing — so you can make the call that's right for you, not just the one that looks right on paper.</p>
+          <p>We've worked with early-career professionals, senior executives, small business owners, and creative entrepreneurs. The common thread: people who want to think more clearly about their financial and technological lives.</p>
+        </div>
+      </div>
+      <div class="why-stats">
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Clients advised across industries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">47</div>
+          <div class="stat-label">Podcast episodes on money and technology</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Years building independent income streams</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Speaking engagements at conferences</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-section">
+      <div class="contact-inner">
+        <span class="contact-label">Get in Touch</span>
+        <h2 class="contact-title">Ready to work together?</h2>
+        <p class="contact-desc">Send us a note with a bit about what you're working on. We'll respond within 48 hours to see if it's a good fit.</p>
+        <a href="mailto:team@machinesmoneymeaning.com" class="contact-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          team@machinesmoneymeaning.com
+        </a>
+        <p class="contact-note">For River Beacon Consulting inquiries only. Media and podcast pitches welcome too.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
+    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
