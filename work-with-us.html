@@ -91,13 +91,14 @@
     .contact-email:hover { background: rgba(217,118,56,0.08); border-color: var(--orange); transform: translateY(-2px); }
     .contact-note { font-size: 12px; color: var(--text-muted); margin-top: 20px; }
 
-    footer { padding: 48px; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
-    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
-    .footer-brand span { color: var(--orange); }
-    .footer-links { display: flex; gap: 28px; list-style: none; }
-    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--orange); }
-    .footer-credit { font-size: 12px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 28px 48px; display: flex; justify-content: center; }
+    .footer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+    .footer-item { font-size: 12px; color: var(--text-muted); }
+    .footer-item a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-item a:hover { color: var(--orange); }
+    .footer-divider { width: 1px; height: 11px; background: var(--border); opacity: 0.8; flex-shrink: 0; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -134,8 +135,8 @@
 
   <div class="page-header">
     <div class="page-header-inner">
-      <p class="page-eyebrow fade-up">River Beacon Consulting</p>
-      <h1 class="page-title fade-up delay-1">Work With Us</h1>
+      <span class="page-icon fade-up" style="color:var(--orange); margin-bottom:20px; display:block; line-height:0;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <h1 class="page-title fade-up delay-1">Work With Us</h1>
       <p class="page-desc fade-up delay-2">We advise individuals and organizations on technology strategy, personal finance systems, and building for long-term independence.</p>
     </div>
   </div>
@@ -172,7 +173,7 @@
       <div class="service-card">
         <span class="service-icon">✦</span>
         <div class="service-name">Speaking</div>
-        <div class="service-desc">Keynotes and panels on the intersection of technology, financial independence, and purposeful work — for conferences and company events.</div>
+        <div class="service-desc">Keynotes and panels on the intersection of technology, financial independence, and purposeful work, for conferences and company events.</div>
         <ul class="service-bullets">
           <li>Keynote presentations</li>
           <li>Panel moderation</li>
@@ -190,7 +191,7 @@
         <h2 class="why-title">We don't sell you answers. We help you build better questions.</h2>
         <div class="why-body">
           <p>River Beacon Consulting was founded on a simple premise: most advice in the finance and technology space is either too abstract to act on, or too prescriptive to fit your actual life.</p>
-          <p>Our work is grounded in first principles. We help you understand the underlying logic of the decisions you're facing — so you can make the call that's right for you, not just the one that looks right on paper.</p>
+          <p>Our work is grounded in first principles. We help you understand the underlying logic of the decisions you're facing, so you can make the call that's right for you, not just the one that looks right on paper.</p>
           <p>We've worked with early-career professionals, senior executives, small business owners, and creative entrepreneurs. The common thread: people who want to think more clearly about their financial and technological lives.</p>
         </div>
       </div>
@@ -231,8 +232,17 @@
   </div>
 
   <footer>
-    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
-    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-brand">Machines, Money &amp; Meaning</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">A Production of River Beacon Consulting</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item"><a href="mailto:team@machinesmoneymeaning.com">team@machinesmoneymeaning.com</a></span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">All rights reserved</span>
+      </div>
+    </div>
   </footer>
 
   <script>

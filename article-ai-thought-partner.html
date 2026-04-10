@@ -253,6 +253,7 @@
 
     /* Red flag list variant */
     .list-redflag li::before { background: #c0392b; }
+    .article-subsection-label { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px !important; }
 
     /* Two-column role breakdown */
     .role-grid {
@@ -280,8 +281,8 @@
 
     /* ── Pull quotes ── */
     .pullquote {
-      margin: 48px -32px;
-      padding: 40px 40px 40px 44px;
+      margin: 32px 0;
+      padding: 20px 24px 20px 28px;
       background: var(--pullquote-bg);
       border-left: 3px solid var(--orange);
       position: relative;
@@ -290,19 +291,19 @@
       content: '\201C';
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 96px;
+      font-size: 36px;
       line-height: 1;
       color: var(--orange);
-      opacity: 0.25;
+      opacity: 0.4;
       position: absolute;
-      top: 8px;
-      left: 16px;
+      top: 6px;
+      left: 8px;
     }
     .pullquote p {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: clamp(20px, 2.8vw, 28px) !important;
-      line-height: 1.45 !important;
+      font-size: clamp(15px, 2vw, 20px) !important;
+      line-height: 1.55 !important;
       color: var(--text-primary) !important;
       margin-bottom: 0 !important;
       position: relative;
@@ -341,18 +342,53 @@
     }
 
     /* ── Footer ── */
-    footer {
-      padding: 48px;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--border);
-    }
-    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
-    .footer-brand span { color: var(--orange); }
-    .footer-credit { font-size: 12px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 28px 48px; display: flex; justify-content: center; }
+    .footer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+    .footer-item { font-size: 12px; color: var(--text-muted); }
+    .footer-item a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-item a:hover { color: var(--orange); }
+    .footer-divider { width: 1px; height: 11px; background: var(--border); opacity: 0.8; flex-shrink: 0; }
+
+    /* ── Subscribe widget ── */
+    .sub-widget { margin: 48px 0 0; text-align: center; }
+    /* Prevent article body styles from bleeding into the subscribe widget */
+    .article-body-wrap .sub-widget p { font-size: 13px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 0; }
+    .article-body-wrap .subscribe-hook { font-size: clamp(24px, 3vw, 36px); line-height: 1.15; color: var(--text-primary); margin: 0 0 16px; }
+    .article-body-wrap .subscribe-hook::before { display: none; }
+    .article-body-wrap .subscribe-12x { font-size: clamp(16px, 2vw, 22px); color: var(--text-primary); margin-bottom: 0; }
+    .article-body-wrap .sub-widget ul { margin: 0; padding: 0; }
+    .article-body-wrap .sub-widget ul li { font-size: 13px; padding: 0; color: var(--text-secondary); }
+    .article-body-wrap .sub-widget ul li::before { display: none; }
+    .sub-trigger { background: var(--orange); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; padding: 11px 28px; border-radius: 3px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .sub-trigger:hover { background: var(--orange-soft); transform: translateY(-1px); }
+    .sub-panel { height: 0; overflow: hidden; text-align: left; margin-top: 0; opacity: 0; }
+    .sub-panel-close-row { text-align: center; margin-top: 20px; }
+    .sub-close { background: none; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; color: var(--text-muted); padding: 7px 18px; border-radius: 3px; letter-spacing: 0.03em; transition: color 0.2s, background 0.2s; }
+    .sub-close:hover { color: var(--text-secondary); background: var(--bg-elevated); }
+    .subscribe-manifesto { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+    .subscribe-hook { font-family: 'Poppins', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); line-height: 1.15; margin-bottom: 16px; }
+    .subscribe-hook-cross { color: var(--text-muted); text-decoration: line-through; }
+    .subscribe-12x { display: inline-block; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(16px, 2vw, 22px); color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 0; }
+    .subscribe-12x span { color: var(--orange); }
+    .subscribe-options { max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .sub-option { background: var(--bg-card); padding: 24px; display: flex; flex-direction: column; gap: 0; }
+    .sub-option-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 12px; }
+    .sub-option-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 12px; }
+    .sub-option-steps { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .sub-option-steps li { font-size: 13px; color: var(--text-secondary); display: flex; gap: 10px; align-items: flex-start; }
+    .sub-option-steps li .step-num { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 11px; color: var(--orange); flex-shrink: 0; margin-top: 2px; width: 16px; }
+    .sub-qr { width: 52px; height: 52px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--text-muted); text-align: center; line-height: 1.3; margin: 6px 0 10px; }
+    .sub-email-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .sub-email-input { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 3px; padding: 11px 14px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-primary); outline: none; transition: border-color 0.2s; }
+    .sub-email-input::placeholder { color: var(--text-muted); }
+    .sub-email-input:focus { border-color: var(--orange); }
+    .sub-email-btn { background: var(--orange); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; padding: 11px 16px; border-radius: 3px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; text-align: center; }
+    .sub-email-btn:hover { background: var(--orange-soft); transform: translateY(-1px); }
+    .sub-cta-link { display: block; text-align: center; padding: 10px 16px; border: 1px solid var(--border); border-radius: 3px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; color: var(--orange); text-decoration: none; margin-top: auto; transition: border-color 0.2s, background 0.15s, transform 0.15s; }
+    .sub-cta-link:hover { border-color: var(--orange); background: rgba(217,118,56,0.05); transform: translateY(-1px); }
+    @media (max-width: 700px) { .subscribe-options { grid-template-columns: 1fr; } }
 
     /* ── Animations ── */
     @keyframes fadeUp {
@@ -371,7 +407,7 @@
       .article-hero-inner { padding: 56px 24px 40px; }
       .article-body-wrap { padding: 48px 24px 72px; }
       .role-grid { grid-template-columns: 1fr; }
-      .pullquote { margin: 40px -4px; padding: 28px 24px 28px 28px; }
+      .pullquote { margin: 24px 0; padding: 16px 18px 16px 22px; }
       footer { flex-direction: column; gap: 20px; text-align: center; }
     }
   </style>
@@ -400,14 +436,14 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         Back to Articles
       </a>
-      <p class="article-eyebrow fade-up">Technology</p>
+      <p class="article-eyebrow fade-up">Machines</p>
       <h1 class="article-hero-title fade-up delay-1">AI Should Be A Thought-Partner That Makes You Think More, Not Less</h1>
       <div class="article-hero-meta fade-up delay-2">
         <span>April 7, 2026</span>
         <span class="article-hero-meta-dot"></span>
         <span>12 min read</span>
         <span class="article-hero-meta-dot"></span>
-        <span style="color:var(--orange)">Technology</span>
+        <span style="color:var(--orange)">Listen ▶</span>
       </div>
     </div>
   </div>
@@ -417,12 +453,7 @@
 
     <p>People are using AI completely wrong. They're treating it like a magic machine. They might feed it a vague prompt, get a polished output and call it done. This approach produces generic garbage and, worse, makes them intellectually lazy.</p>
 
-    <p>Here's the counterintuitive truth: AI should actually make you think more, not less. When used correctly, AI becomes your thought partner while you remain the thought leader. This distinction will determine whether AI makes you more valuable or not.</p>
-
-    <!-- PULL QUOTE 1 -->
-    <div class="pullquote">
-      <p>AI should actually make you think more, not less. When used correctly, AI becomes your thought partner while you remain the thought leader.</p>
-    </div>
+    <p>Here's the counterintuitive truth: <strong>AI should actually make you think more, not less.</strong> When used correctly, AI becomes your thought partner while you remain the thought leader. This distinction will determine whether AI makes you more valuable or not.</p>
 
     <h2>The Thought Partner vs. Thought Leader Framework</h2>
 
@@ -430,7 +461,7 @@
 
     <div class="role-grid">
       <div class="role-card">
-        <div class="role-card-label">You — the thought leader</div>
+        <div class="role-card-label">You as the thought leader:</div>
         <ul>
           <li>You set the direction and make final decisions</li>
           <li>You provide the context, expertise, and judgment calls</li>
@@ -439,7 +470,7 @@
         </ul>
       </div>
       <div class="role-card">
-        <div class="role-card-label">AI — your thought partner</div>
+        <div class="role-card-label">AI as your thought partner:</div>
         <ul>
           <li>It asks probing questions that surface your hidden assumptions</li>
           <li>It forces you to articulate ideas more clearly than you initially planned</li>
@@ -457,16 +488,14 @@
 
     <p>How do you know if you're actually in that thought leader role? One way to audit whether you're truly thinking is to look at how much you're contributing to the AI conversation. If you're mostly passively receiving, you're not doing the heavy lifting required to actually think.</p>
 
-    <div class="highlight-box">
-      <div class="highlight-box-label">Red Flags</div>
-      <ul class="list-redflag" style="margin-bottom:0;">
-        <li>You can't distinguish the AI's facts from its opinions</li>
-        <li>You haven't fact-checked critical claims</li>
-        <li>You can't critically evaluate the AI's reasoning</li>
-        <li>You're accepting outputs without meaningful engagement</li>
-        <li>You're doing minimal input and just having AI produce lots of output</li>
-      </ul>
-    </div>
+    <p class="article-subsection-label">Red flags:</p>
+    <ul>
+      <li>You can't distinguish the AI's facts from its opinions</li>
+      <li>You haven't fact-checked critical claims</li>
+      <li>You can't critically evaluate the AI's reasoning</li>
+      <li>You're accepting outputs without meaningful engagement</li>
+      <li>You're doing minimal input and just having AI produce lots of output</li>
+    </ul>
 
     <hr class="section-rule" />
 
@@ -496,7 +525,6 @@
 
     <p>Here's where many people get dangerous: You can only be the thought leader in domains where you have sufficient expertise to critically evaluate AI's output.</p>
 
-    <!-- PULL QUOTE 2 -->
     <div class="pullquote">
       <p>AI is often most useful where we're already expert enough to spot its mistakes, yet least helpful in the deep work that made us experts in the first place.</p>
     </div>
@@ -515,7 +543,7 @@
 
     <h2>When NOT to Use AI</h2>
 
-    <p>The thought partner framework only works when you're willing to do the actual thinking. The MIT media lab performed a study on the effect of AI usage on brain activity and found that outsourcing thinking to AI reduces neural engagement and memory formation. However, the study also showed that when people maintained cognitive engagement, they retained stronger neural connectivity. This suggests the key isn't avoiding AI, but staying mentally active in the process.</p>
+    <p>The thought partner framework only works when you're willing to do the actual thinking. <a href="https://example.com" style="color:var(--orange); text-decoration:underline; text-underline-offset:3px;">The MIT media lab performed a study</a> on the effect of AI usage on brain activity and found that outsourcing thinking to AI reduces neural engagement and memory formation. However, the study also showed that when people maintained cognitive engagement, they retained stronger neural connectivity. This suggests the key isn't avoiding AI, but staying mentally active in the process.</p>
 
     <p>Here's where most people fail:</p>
 
@@ -540,15 +568,9 @@
 
     <p>Here's the nuanced truth: AI works very well for tasks we could do ourselves but shouldn't waste time on, yet it can actively harm our learning when we use it to skip necessary struggles. The key is knowing the difference between productive struggle and busy work.</p>
 
-    <div class="highlight-box">
-      <div class="highlight-box-label">Busy Work</div>
-      <p>Formatting, data entry, or repetitive tasks that don't stretch you. Use AI to eliminate work that doesn't teach you anything. The kinds of tasks that consume time without building your thinking.</p>
-    </div>
+    <p>Busy work is formatting, data entry, or repetitive tasks that don't stretch you. Use AI to eliminate work that doesn't teach you anything. The kinds of tasks that consume time without building your thinking.</p>
 
-    <div class="highlight-box">
-      <div class="highlight-box-label">Productive Struggle</div>
-      <p>Builds expertise. Things like wrestling with a complex argument, debugging your own flawed logic, or writing/rewriting until your thinking is clear. Use AI to eliminate the busy work so you can focus your mental energy on the productive struggle that actually makes you irreplaceable. When it comes to that productive struggle, there are no shortcuts.</p>
-    </div>
+    <p>Productive struggle, on the other hand, builds expertise. Things like wrestling with a complex argument, debugging your own flawed logic, or writing/rewriting until your thinking is clear. Use AI to eliminate the busy work so you can focus your mental energy on the productive struggle that actually makes you irreplaceable. When it comes to that productive struggle, <strong>there are no shortcuts.</strong></p>
 
     <hr class="section-rule" />
 
@@ -567,22 +589,68 @@
 
     <p>The choice is yours: become a passive consumer of AI-generated outputs, or become an active thought leader who uses AI to amplify your unique human capabilities.</p>
 
-    <p style="color:var(--orange); font-weight:600;">Want more practical strategies for mastering technology instead of being mastered by it? Subscribe for more insights like these!</p>
-
     <div style="margin-top:64px; padding-top:40px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
       <a href="articles.html" class="back-link" style="margin-bottom:0;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         Back to Articles
       </a>
-      <span style="font-size:13px; color:var(--text-muted);">April 7, 2026 · Technology</span>
     </div>
+
+  <!-- Subscribe widget -->
+  <div class="sub-widget">
+    <button class="sub-trigger" id="sub-trigger">Subscribe →</button>
+    <div class="sub-panel" id="sub-panel">
+      <div class="subscribe-manifesto">
+        <h2 class="subscribe-hook"><span class="subscribe-hook-cross">No algorithm begging.</span><br>No spam. No ads. No games.</h2>
+        <p class="subscribe-12x">We reach out when it matters. <span>12 times a year. Max.</span></p>
+      </div>
+      <div class="subscribe-options">
+        <div class="sub-option">
+          <div class="sub-option-title">Email</div>
+          <form class="sub-email-form" onsubmit="return false;">
+            <input type="email" class="sub-email-input" placeholder="your@email.com" />
+            <button class="sub-email-btn" type="submit">Join the list →</button>
+          </form>
+        </div>
+        <div class="sub-option">
+          <div class="sub-option-title">RSS</div>
+          <div class="sub-option-desc">A private feed that delivers updates straight to you. No algorithms. No tracking. No one can censor it or stop it.</div>
+          <ol class="sub-option-steps">
+            <li><span class="step-num">1.</span><span>Download an RSS reader like Feedly.</span></li>
+            <li><span class="step-num">2.</span><span>Scan this QR code to add our feed.</span></li>
+          </ol>
+          <div class="sub-qr">QR<br>code</div>
+          <a href="https://example.com" class="sub-cta-link">Full instructions here →</a>
+        </div>
+        <div class="sub-option">
+          <div class="sub-option-title">Fountain <span style="font-size:11px;font-weight:500;color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase;">Podcasting 2.0</span></div>
+          <div class="sub-option-desc">Listen to our podcast and support our work directly using USD or Bitcoin. Podcasting without the middleman. You listen, you support, we create.</div>
+          <ol class="sub-option-steps">
+            <li><span class="step-num">1.</span><span>Download Fountain (iOS/Android).</span></li>
+            <li><span class="step-num">2.</span><span>Search for <em>Machines Money and Meaning</em>.</span></li>
+          </ol>
+          <a href="https://example.com" class="sub-cta-link">Full instructions here →</a>
+        </div>
+      </div>
+      <div class="sub-panel-close-row"><button class="sub-close" id="sub-close">Close</button></div>
+    </div>
+  </div>
 
   </div>
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
-    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-brand">Machines, Money &amp; Meaning</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">A Production of River Beacon Consulting</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item"><a href="mailto:team@machinesmoneymeaning.com">team@machinesmoneymeaning.com</a></span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">All rights reserved</span>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -598,6 +666,34 @@
     else toggle.textContent = '☀️';
     toggle.addEventListener('click', () => {
       setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Subscribe widget
+    const subTrigger = document.getElementById('sub-trigger');
+    const subPanel = document.getElementById('sub-panel');
+    const subClose = document.getElementById('sub-close');
+    subTrigger.addEventListener('click', () => {
+      subTrigger.style.display = 'none';
+      const target = subPanel.scrollHeight;
+      subPanel.style.transition = 'height 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease, margin-top 0.45s ease';
+      subPanel.style.height = target + 'px';
+      subPanel.style.opacity = '1';
+      subPanel.style.marginTop = '24px';
+      subPanel.addEventListener('transitionend', function h(e) {
+        if (e.propertyName === 'height') { subPanel.style.height = 'auto'; subPanel.removeEventListener('transitionend', h); }
+      });
+      setTimeout(() => subClose.scrollIntoView({ behavior: 'smooth', block: 'end' }), 80);
+    });
+    subClose.addEventListener('click', () => {
+      subPanel.style.height = subPanel.scrollHeight + 'px';
+      subPanel.offsetHeight;
+      subPanel.style.transition = 'height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.35s ease';
+      subPanel.style.height = '0';
+      subPanel.style.opacity = '0';
+      subPanel.style.marginTop = '0';
+      subPanel.addEventListener('transitionend', function h(e) {
+        if (e.propertyName === 'height') { subTrigger.style.display = ''; subPanel.removeEventListener('transitionend', h); }
+      });
     });
   </script>
 </body>

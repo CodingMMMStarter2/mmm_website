@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Hunt Blueprint — Machines, Money &amp; Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --orange: #D97638;
+      --orange-soft: #E8A574;
+    }
+    [data-theme="dark"] {
+      --bg: #1C1C1C;
+      --bg-elevated: #242424;
+      --bg-card: #2C2C2C;
+      --text-primary: #F7F7F7;
+      --text-secondary: #A8A8A8;
+      --text-muted: #6A6A6A;
+      --border: rgba(255,255,255,0.08);
+      --table-head: #242424;
+      --table-stripe: rgba(255,255,255,0.025);
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F7;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C;
+      --text-secondary: #4A4A4A;
+      --text-muted: #7A7A7A;
+      --border: rgba(0,0,0,0.08);
+      --table-head: #F0EDE8;
+      --table-stripe: rgba(0,0,0,0.02);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(28,28,28,0.85);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] nav { background: rgba(247,247,247,0.92); }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo span { font-size: 0.82em; vertical-align: 0.04em; }
+    .nav-sep { width: 1px; height: 18px; background: var(--text-muted); opacity: 0.35; flex-shrink: 0; margin: 0 24px 0 20px; }
+    .nav-links { display: flex; align-items: center; flex: 1; justify-content: space-evenly; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--orange-soft) !important; transform: translateY(-1px); }
+
+    /* ── Theme toggle ── */
+    #theme-toggle {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 200;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
+
+    /* ── Page hero ── */
+    .guide-hero {
+      padding-top: 64px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 48px 56px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 36px;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .back-link:hover { color: var(--orange); gap: 12px; }
+    .back-link:hover svg { transform: translateX(-3px); }
+    .back-link svg { transition: transform 0.2s; }
+    .guide-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .guide-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--orange);
+    }
+    .guide-hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .guide-hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+    .guide-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+    .guide-hero-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+
+    /* ── Two-col layout ── */
+    .guide-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px 100px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Sidebar ── */
+    .guide-sidebar {
+      padding-top: 48px;
+    }
+    .sidebar-inner {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .sidebar-inner::-webkit-scrollbar { display: none; }
+    .sidebar-step {
+      margin-bottom: 28px;
+    }
+    .sidebar-step-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 12px;
+    }
+    .sidebar-link {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-left: 2px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      line-height: 1.4;
+    }
+    .sidebar-link:hover { color: var(--text-primary); background: rgba(217,118,56,0.06); }
+    .sidebar-link.active {
+      color: var(--orange);
+      border-left-color: var(--orange);
+      background: rgba(217,118,56,0.08);
+      font-weight: 600;
+    }
+
+    /* ── Main content ── */
+    .guide-main {
+      padding-top: 48px;
+      min-width: 0;
+    }
+
+    /* Steps */
+    .guide-step {
+      margin-bottom: 80px;
+    }
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(217,118,56,0.12);
+      border: 1px solid rgba(217,118,56,0.2);
+      border-radius: 4px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+    .step-title small {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      margin-top: 4px;
+    }
+
+    /* Section anchor headers */
+    .section-anchor {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin: 40px 0 14px;
+      scroll-margin-top: 90px;
+    }
+    .section-anchor:first-child { margin-top: 0; }
+
+    .subsection-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 28px 0 10px;
+    }
+
+    /* Body text */
+    .guide-main p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .guide-main p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .guide-main ul, .guide-main ol {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+    .guide-main li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+    .guide-main li strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Intro note */
+    .guide-intro-note {
+      background: rgba(217,118,56,0.08);
+      border: 1px solid rgba(217,118,56,0.2);
+      border-left: 3px solid var(--orange);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .guide-intro-note p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Phase grid (Step 1) */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .phase-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .phase-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .phase-card-section {
+      margin-bottom: 10px;
+    }
+    .phase-card-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .phase-card ul {
+      padding-left: 0;
+      list-style: none;
+      margin-bottom: 0;
+    }
+    .phase-card li {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 2px;
+      padding-left: 12px;
+      position: relative;
+    }
+    .phase-card li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+
+    /* Metrics grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .metric-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Tracking options */
+    .tracking-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+    .tracking-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .tracking-option-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .tracking-option-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+    .tracking-option p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    /* AI scenario table (Step 2) */
+    .ai-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .ai-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .ai-table th {
+      background: var(--table-head);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-table td {
+      padding: 14px 16px;
+      vertical-align: top;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-table tr:last-child td { border-bottom: none; }
+    .ai-table tr:nth-child(even) td { background: var(--table-stripe); }
+    .ai-table td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .ai-table td.strength { color: #5BAD8A; }
+    .ai-table td.limit { color: #C9826A; }
+
+    /* Ownership two-col */
+    .ownership-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+    .ownership-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .ownership-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .ownership-card.human .ownership-card-label { color: var(--orange); }
+    .ownership-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ownership-card li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      margin-bottom: 0;
+    }
+    .ownership-card li::before { display: none; }
+
+    /* Resume pillars */
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+      scroll-margin-top: 90px;
+    }
+    .pillar-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .pillar-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .pillar p {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .pillar ul {
+      margin-bottom: 12px;
+    }
+    .pillar li { font-size: 14px; margin-bottom: 4px; }
+
+    .example-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .example-box {
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .example-box.before {
+      background: rgba(201,130,106,0.08);
+      border: 1px solid rgba(201,130,106,0.18);
+    }
+    .example-box.after {
+      background: rgba(91,173,138,0.08);
+      border: 1px solid rgba(91,173,138,0.18);
+    }
+    .example-box-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .example-box.before .example-box-label { color: #C9826A; }
+    .example-box.after .example-box-label { color: #5BAD8A; }
+    .example-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* Action verb grid */
+    .verb-section {
+      margin-bottom: 20px;
+      scroll-margin-top: 90px;
+    }
+    .verb-section-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .verb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .verb-pill {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px 9px;
+      line-height: 1.5;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .verb-pill:hover { color: var(--orange); border-color: rgba(217,118,56,0.4); }
+
+    /* Thesis cards */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .thesis-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .thesis-card-level {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .thesis-card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .thesis-card-example {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+      line-height: 1.55;
+    }
+
+    /* Origin-Bridge-Now cards */
+    .obn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .obn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .obn-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .obn-card p {
+      font-size: 13px;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* SAR table */
+    .sar-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .sar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .sar-table th {
+      background: var(--table-head);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .sar-table td {
+      padding: 14px 16px;
+      vertical-align: top;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      border-bottom: 1px solid var(--border);
+    }
+    .sar-table tr:last-child td { border-bottom: none; }
+    .sar-table td:first-child { font-weight: 700; color: var(--text-primary); width: 100px; }
+
+    /* Example story */
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .story-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .story-card-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .story-levels {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .story-level {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .story-level-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(217,118,56,0.1);
+      border-radius: 3px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .story-level p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* Cheat sheet images */
+    .cheat-sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .cheat-sheet-img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: zoom-in;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .cheat-sheet-img:hover { opacity: 0.88; transform: scale(1.01); }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: min(90vw, 1000px);
+      max-height: 90vh;
+      animation: lbIn 0.22s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes lbIn { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 6px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+      line-height: 1;
+    }
+    .lightbox-close:hover { background: var(--bg-elevated); transform: scale(1.1); }
+
+    /* Key insight callout */
+    .key-insight {
+      background: rgba(217,118,56,0.06);
+      border: 1px solid rgba(217,118,56,0.15);
+      border-left: 3px solid var(--orange);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .key-insight p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.65;
+    }
+    .key-insight strong { color: var(--text-primary); }
+
+    /* Prep checklist */
+    .prep-checklist {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0 24px;
+    }
+    .prep-checklist-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .prep-checklist ul {
+      padding-left: 0;
+      list-style: none;
+      margin: 0;
+    }
+    .prep-checklist li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 5px 0 5px 22px;
+      position: relative;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .prep-checklist li:last-child { border-bottom: none; }
+    .prep-checklist li::before {
+      content: '□';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Prompt library CTA */
+    .prompt-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 4px;
+    }
+    .prompt-cta:hover { background: var(--orange-soft); transform: translateY(-1px); }
+
+    /* Divider */
+    .content-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* ── Footer ── */
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 28px 48px; display: flex; justify-content: center; }
+    .footer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+    .footer-item { font-size: 12px; color: var(--text-muted); }
+    .footer-item a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-item a:hover { color: var(--orange); }
+    .footer-divider { width: 1px; height: 11px; background: var(--border); opacity: 0.8; flex-shrink: 0; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .guide-layout { grid-template-columns: 1fr; padding: 0 24px 80px; }
+      .guide-sidebar { display: none; }
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .guide-hero-inner { padding: 48px 24px 40px; }
+      .phase-grid { grid-template-columns: 1fr; }
+      .tracking-options { grid-template-columns: 1fr; }
+      .example-pair { grid-template-columns: 1fr; }
+      .thesis-grid { grid-template-columns: 1fr; }
+      .obn-grid { grid-template-columns: 1fr; }
+      .ownership-grid { grid-template-columns: 1fr; }
+      .cheat-sheet-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MM<span>&amp;</span>M</a>
+    <div class="nav-sep" aria-hidden="true"></div>
+    <ul class="nav-links">
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcast.html">Podcast</a></li>
+      <li><a href="guides.html" class="active">Practical Guides</a></li>
+      <li><a href="resources.html">Recommended Resources</a></li>
+      <li><a href="work-with-us.html">Work With Us</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <!-- HERO -->
+  <div class="guide-hero">
+    <div class="guide-hero-inner">
+      <a href="guides.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Practical Guides
+      </a>
+      <p class="guide-eyebrow">Practical Guide</p>
+      <h1 class="guide-hero-title">Job Hunt Blueprint</h1>
+      <p class="guide-hero-desc">A complete, step-by-step system for your job search, from strategy and tracking to AI-powered tools, a standout resume, and interview mastery.</p>
+      <div class="guide-hero-meta">
+        <span>4 Steps</span>
+        <div class="guide-hero-meta-dot"></div>
+        <span>Strategy · AI · Resume · Interview</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="guide-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="guide-sidebar">
+      <div class="sidebar-inner">
+
+        <div class="sidebar-step">
+          <div class="sidebar-step-label">Step 1</div>
+          <a href="#s1-phases" class="sidebar-link">3-Phase Framework</a>
+          <a href="#s1-tracking" class="sidebar-link">Tracking System</a>
+        </div>
+
+        <div class="sidebar-step">
+          <div class="sidebar-step-label">Step 2</div>
+          <a href="#s2-scenarios" class="sidebar-link">AI vs. Human Decisions</a>
+          <a href="#s2-principles" class="sidebar-link">Staying in Control</a>
+          <a href="#s2-start" class="sidebar-link">Getting Started</a>
+        </div>
+
+        <div class="sidebar-step">
+          <div class="sidebar-step-label">Step 3</div>
+          <a href="#s3-impact" class="sidebar-link">Accomplishments &amp; Impact</a>
+          <a href="#s3-qualify" class="sidebar-link">Qualify Your Work</a>
+          <a href="#s3-quantify" class="sidebar-link">Quantify Achievements</a>
+          <a href="#s3-verbs" class="sidebar-link">Use the Right Verbs</a>
+          <a href="#s3-headline" class="sidebar-link">Write Like a Headline</a>
+          <a href="#s3-format" class="sidebar-link">Formatting Tips</a>
+          <a href="#s3-actionverbs" class="sidebar-link">Action Verbs Reference</a>
+        </div>
+
+        <div class="sidebar-step">
+          <div class="sidebar-step-label">Step 4</div>
+          <a href="#s4-story" class="sidebar-link">Your Interview Story</a>
+          <a href="#s4-thesis" class="sidebar-link">Your Thesis</a>
+          <a href="#s4-examples" class="sidebar-link">Example Stories</a>
+          <a href="#s4-prep" class="sidebar-link">Pre-Interview Prep</a>
+          <a href="#s4-sar" class="sidebar-link">SAR Method</a>
+          <a href="#s4-cheatsheet" class="sidebar-link">Cheat Sheets</a>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="guide-main">
+
+      <!-- ═══════════════════════════════════════
+           STEP 1
+      ════════════════════════════════════════ -->
+      <section class="guide-step" id="step1">
+        <div class="step-header">
+          <span class="step-num">Step 1</span>
+          <div>
+            <h2 class="step-title">A Complete Framework For Job Hunt Strategy
+              <small>The big picture: phases, structure, and tracking</small>
+            </h2>
+          </div>
+        </div>
+
+        <div class="guide-intro-note">
+          <p>Read through this framework and get familiar with the phases and language. Notice which phase you're mostly in right now, where you've been working hard but without a clear structure, and any obvious gaps (no tracking, no networking, no clear target roles). Work on multiple phases simultaneously to keep your search dynamic and effective.</p>
+        </div>
+
+        <h3 class="section-anchor" id="s1-phases">3-Phase Strategy Framework</h3>
+
+        <div class="phase-grid">
+          <div class="phase-card">
+            <div class="phase-card-label">Phase 1</div>
+            <div class="phase-card-title">Define Yourself</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">Building your job search foundation</p>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Self-Discovery</div>
+              <ul>
+                <li>Skills assessment and values clarification</li>
+                <li>Career goals definition and market positioning</li>
+                <li>Personal brand foundation development</li>
+              </ul>
+            </div>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Strategic Planning</div>
+              <ul>
+                <li>Industry research and company identification</li>
+                <li>Networking map creation and timeline development</li>
+                <li>Target company list and job search plan</li>
+              </ul>
+            </div>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Brand Building</div>
+              <ul>
+                <li>Resume optimization and LinkedIn enhancement</li>
+                <li>Portfolio development and online presence</li>
+                <li>Professional materials creation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="phase-card">
+            <div class="phase-card-label">Phase 2</div>
+            <div class="phase-card-title">Get Noticed</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">Planting seeds and building momentum</p>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Relationship Cultivation</div>
+              <ul>
+                <li>Informational interviews and networking events</li>
+                <li>Relationship building and market intelligence</li>
+                <li>Referral opportunity development</li>
+              </ul>
+            </div>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Application Execution</div>
+              <ul>
+                <li>Targeted applications with tailored resumes</li>
+                <li>Cover letter writing and follow-up systems</li>
+                <li>Application pipeline management and tracking</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="phase-card">
+            <div class="phase-card-label">Phase 3</div>
+            <div class="phase-card-title">Seal the Deal</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">Turning opportunities into offers</p>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Interview Mastery</div>
+              <ul>
+                <li>Interview preparation and company research</li>
+                <li>Practice sessions and storytelling development</li>
+                <li>Performance optimization and feedback</li>
+              </ul>
+            </div>
+            <div class="phase-card-section">
+              <div class="phase-card-section-title">Negotiation &amp; Transition</div>
+              <ul>
+                <li>Offer evaluation and salary research</li>
+                <li>Benefits analysis and counteroffer strategy</li>
+                <li>Resignation process and smooth transition</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s1-tracking">A System to Track All Efforts</h3>
+
+        <p>You can pursue all three phases simultaneously if desired, but it's critical that you maintain a solid tracking system throughout your entire job search. Think of your tracking system as a funnel that helps you diagnose exactly where your job search is breaking down.</p>
+
+        <h4 class="subsection-title">Core Tracking Metrics</h4>
+        <p>Your tracking system should answer these key percentage questions:</p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <p><strong>Applications → Interviews</strong><br>What % of applications are getting interviews scheduled? (Drill deeper: HR phone screening → first round → second round → technical/case study)</p>
+          </div>
+          <div class="metric-card">
+            <p><strong>Interviews → Offers</strong><br>What % of interviews are leading to job offers?</p>
+          </div>
+          <div class="metric-card">
+            <p><strong>Informational Requests → Fulfilled</strong><br>What % of informational interview requests are actually being fulfilled?</p>
+          </div>
+          <div class="metric-card">
+            <p><strong>Networking → Referrals</strong><br>What % of networking contacts lead to job referrals or insider information?</p>
+          </div>
+        </div>
+
+        <div class="key-insight">
+          <p><strong>Key Insight:</strong> These metrics turn your job search from guesswork into data-driven strategy. Low application-to-interview rates? Your resume needs work. High interview-to-offer conversion? Your interviewing skills are solid. Poor networking response rates? Time to adjust your outreach approach. The phases provide structure, but your tracking system provides the intelligence.</p>
+        </div>
+
+        <h4 class="subsection-title">Set Up Your Tracking System</h4>
+        <p>We provide two options for you to choose from:</p>
+
+        <div class="tracking-options">
+          <div class="tracking-option">
+            <div class="tracking-option-label">Option 1</div>
+            <div class="tracking-option-title">Downloadable Spreadsheet Template</div>
+            <p>A straightforward, easy-to-use spreadsheet to track your job applications, interviews, and networking efforts. You can use the "Job Fit Analysis" AI Prompt #6 to pre-qualify your resume against job postings.</p>
+          </div>
+          <div class="tracking-option">
+            <div class="tracking-option-label">Option 2</div>
+            <div class="tracking-option-title">Airtable Template</div>
+            <p>Create a free Airtable account and copy our template database for a customizable CRM to manage your job search pipeline. Enter a sample or real record to test the template, then watch the walkthrough video to get familiar with the system.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           STEP 2
+      ════════════════════════════════════════ -->
+      <section class="guide-step" id="step2">
+        <div class="step-header">
+          <span class="step-num">Step 2</span>
+          <div>
+            <h2 class="step-title">How To Use AI In Your Job Hunt
+              <small>When to use AI and when to rely on human judgment</small>
+            </h2>
+          </div>
+        </div>
+
+        <h3 class="section-anchor" id="s2-scenarios">AI vs. Human Decision-Making in Job Search</h3>
+        <p>Let's explore different job search scenarios to understand where AI genuinely helps and where human judgment must lead.</p>
+
+        <div class="ai-table-wrap">
+          <table class="ai-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>AI Strengths</th>
+                <th>AI Limits</th>
+                <th>Best Practice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Resume / Cover Letter First Drafts</td>
+                <td class="strength">Speed, multiple versions, format optimization, keyword integration</td>
+                <td class="limit">Generic language, may miss personal voice, can sound robotic</td>
+                <td>Co-write with AI. Provide your experiences and voice, and let AI handle structure and optimization</td>
+              </tr>
+              <tr>
+                <td>Company Research</td>
+                <td class="strength">Quick industry overviews, competitor analysis, recent news compilation</td>
+                <td class="limit">Surface-level insights, potential outdated info, misses company culture nuances</td>
+                <td>Use AI for an initial scan, then verify with human sources and recent employee insights</td>
+              </tr>
+              <tr>
+                <td>Interview Preparation</td>
+                <td class="strength">Question anticipation, story structuring, talking point generation</td>
+                <td class="limit">Cannot predict specific interviewer style, misses company-specific cultural cues</td>
+                <td>AI generates a framework; you customize based on actual company intel and personal style</td>
+              </tr>
+              <tr>
+                <td>Salary Research</td>
+                <td class="strength">Market data aggregation, compensation benchmarking, negotiation scenarios</td>
+                <td class="limit">May not reflect current market shifts, lacks context of your specific situation</td>
+                <td>Triangulate AI data with recent salary surveys, network insights, and recruiter feedback</td>
+              </tr>
+              <tr>
+                <td>Network Outreach Messages</td>
+                <td class="strength">Template creation, personalization at scale, A/B testing different approaches</td>
+                <td class="limit">Can feel impersonal, may miss relationship context, one-size-fits-all tone</td>
+                <td>Use AI for structure and ideas, but add personal touches and genuine connection points</td>
+              </tr>
+              <tr>
+                <td>Job Fit Analysis</td>
+                <td class="strength">Objective skills matching, gap identification, keyword alignment</td>
+                <td class="limit">Cannot assess cultural fit, misses soft skill requirements, may overweight technical match</td>
+                <td>Use AI for initial screening, but trust your instincts on culture and growth potential</td>
+              </tr>
+              <tr>
+                <td>Application Tracking</td>
+                <td class="strength">Pattern identification, conversion rate analysis, pipeline management</td>
+                <td class="limit">Cannot capture relationship quality, misses context behind rejections</td>
+                <td>AI handles data organization; you provide qualitative insights and strategic adjustments</td>
+              </tr>
+              <tr>
+                <td>Follow-up Timing</td>
+                <td class="strength">Systematic scheduling, multiple touchpoint coordination, response optimization</td>
+                <td class="limit">Cannot read relationship temperature, may suggest inappropriate timing</td>
+                <td>AI manages logistics; you decide based on actual conversation quality and signals</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s2-principles">Key Principles for Staying in the Driver's Seat</h3>
+        <p>To get the most out of AI, remember who owns what:</p>
+
+        <div class="ownership-grid">
+          <div class="ownership-card human">
+            <div class="ownership-card-label">You Own</div>
+            <ul>
+              <li>Intent</li>
+              <li>Judgment</li>
+              <li>Relationship building</li>
+              <li>Cultural assessment</li>
+              <li>Final decisions</li>
+              <li>Ethical considerations</li>
+              <li>Authentic self-presentation</li>
+            </ul>
+          </div>
+          <div class="ownership-card">
+            <div class="ownership-card-label">AI Owns</div>
+            <ul>
+              <li>Speed</li>
+              <li>Pattern recognition</li>
+              <li>Data processing</li>
+              <li>Template generation</li>
+              <li>Research compilation</li>
+              <li>Systematic tracking</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="key-insight">
+          <p><strong>Remember:</strong> The goal is to use AI to think more, not less. Use it to generate options, challenge your assumptions, and systematize your efforts, but your human judgment drives the strategy and relationship decisions that ultimately land the job.</p>
+        </div>
+
+        <p>Create Your Audit Trail: document your prompts, AI outputs, your modifications, and decision rationale. This helps you refine your approach and maintain authenticity throughout your search.</p>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s2-start">Get Started with Our AI Prompt Library</h3>
+
+        <p>Our AI Prompt Library is a comprehensive resource to help you get rolling with your job hunt, organized in an easy-to-use format. To get the most out of the library, we recommend using an effective GenAI tool that respects your privacy, such as <strong>Duck.ai</strong> or <strong>Venice.ai</strong>. These tools allow you to interact with AI without sharing your personal data with big tech companies.</p>
+
+        <ol>
+          <li>Browse the AI Prompt Library and select a prompt that aligns with your current needs (Resume Optimization, etc.)</li>
+          <li>Copy the prompt text into a document or word processor (e.g., Google Doc, Microsoft Word) for easy editing</li>
+          <li>Replace the "INSERT" words with your own information (use Ctrl+F to find these placeholders)</li>
+          <li>Enter the customized prompt into your chosen AI tool (e.g., Duck.ai, Venice.ai)</li>
+          <li>Continue to engage with the AI tool, asking follow-up questions or providing additional context to refine the output</li>
+          <li>Feel free to experiment and adjust your prompts as needed</li>
+        </ol>
+
+        <br>
+        <a href="https://airtable.com/app2SAOarGS7fC81a/shrkWI7mCje5tMHh4" class="prompt-cta" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Access the AI Prompt Library
+        </a>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           STEP 3
+      ════════════════════════════════════════ -->
+      <section class="guide-step" id="step3">
+        <div class="step-header">
+          <span class="step-num">Step 3</span>
+          <div>
+            <h2 class="step-title">Work on Your Resume
+              <small>Five pillars of a standout resume</small>
+            </h2>
+          </div>
+        </div>
+
+        <div class="guide-intro-note">
+          <p>Review the key pillars below. These are the same guidelines given to AI to help, but you need to be personally aware of them too. Work on your resume and try to address every single bullet point with these elements in mind. As you work through each position, add detailed notes for reference. Do not be afraid of being too wordy at first, as this will help clarify your contributions so effective bullet points can be crafted later.</p>
+        </div>
+
+        <div class="pillar" id="s3-impact">
+          <div class="pillar-num">Pillar 1</div>
+          <div class="pillar-title">Accomplishments and Impact</div>
+          <p>Each bullet point on your resume should focus on the impact you made in your previous roles. It is crucial to showcase how you contributed significantly and made a difference in your work, rather than just listing job duties (which can be quite dull). The goal is to highlight the specific ways you excelled and made a measurable impact, demonstrating where you truly made a difference.</p>
+          <div class="example-pair">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"Managed warehouse operations for a shipping company"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"Overhauled large warehouse operations (50+ employees &amp; 40k sq. ft.), increasing staff efficiency by 20% and reducing waste by 10%, exceeding annual performance expectations"</p>
+            </div>
+          </div>
+          <div class="example-pair" style="margin-top:12px;">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"Managed inventory"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"Implemented a new inventory management system that reduced order processing time by 30%, resulting in faster delivery times and improved customer satisfaction ratings"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar" id="s3-qualify">
+          <div class="pillar-num">Pillar 2</div>
+          <div class="pillar-title">Qualify Your Work</div>
+          <p>Elaborate on the quality of your work by providing specific details that help an outsider understand the nature of your tasks. As an outsider, there is no insight into the specifics, context, and intricacies of your work. Therefore, it is essential to include detailed descriptions of the type of work you performed and the projects you undertook.</p>
+          <div class="example-pair">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"I negotiated rental contracts"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"I negotiated rental contracts for high-rise properties in the Los Angeles area, catering to high-net-worth individuals, over a span of 5 years"</p>
+            </div>
+          </div>
+          <div class="example-pair" style="margin-top:12px;">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"I managed a team of 5 employees"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"I led a group of 5 CPAs recruited from top universities, fostering strong relationships and trust as we successfully handled CEO-assigned projects, consistently achieving high levels of client satisfaction"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar" id="s3-quantify">
+          <div class="pillar-num">Pillar 3</div>
+          <div class="pillar-title">Quantify Your Achievements</div>
+          <p>Quantify your achievements wherever possible. It is important to include numbers to provide a clear picture of the scale and impact of your work.</p>
+          <div class="example-pair">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"I managed a large warehouse with several employees who oversaw all the company cargo"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"I oversaw a large warehouse (45k sqft) with a team of 14+ employees, handling $100M+ in company assets"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar" id="s3-verbs">
+          <div class="pillar-num">Pillar 4</div>
+          <div class="pillar-title">Use the Right Verbs</div>
+          <p>Select powerful and professional verbs to enhance the impact of your statements. In the resources shared, you will find a list of verbs categorized by work function (administrative, leadership, etc.). Opt for the most effective verbs available.</p>
+          <div class="example-pair">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"I helped the CEO with the cleaning up of all company assets"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"Collaborated with CEO and other stakeholders to meticulously reclassify all company products to align with updated government regulations"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar" id="s3-headline">
+          <div class="pillar-num">Pillar 5</div>
+          <div class="pillar-title">Write Like a Newspaper Headline</div>
+          <p>Everything on your resume should read like a newspaper. Newspaper headlines do not have words like "a" or "the." They are very punchy.</p>
+          <div class="example-pair">
+            <div class="example-box before">
+              <div class="example-box-label">Instead of</div>
+              <p>"Collaborated with Team Members to Develop and Implement Strategies for Improving Customer Satisfaction Ratings"</p>
+            </div>
+            <div class="example-box after">
+              <div class="example-box-label">Say</div>
+              <p>"Led Team to Enhance Customer Satisfaction Strategies"</p>
+            </div>
+          </div>
+          <br>
+          <ul>
+            <li><strong>Sentence case:</strong> Capitalize the first word and proper nouns only</li>
+            <li><strong>Keep it short and sweet:</strong> Short, snappy bullets are more impactful and easier to read</li>
+            <li><strong>Active voice:</strong> Opt for active over passive voice to make bullets more engaging and direct</li>
+            <li><strong>Minimal punctuation:</strong> Avoid excessive punctuation marks; opt for clarity over complexity</li>
+          </ul>
+        </div>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s3-format">Formatting Tips</h3>
+
+        <p>A clean look can make a difference. A straightforward, professional format with no frills is preferred. Here are a few guidelines:</p>
+        <ul>
+          <li>For resume bullet points, you do not need to put a period at the end of the sentence</li>
+          <li>Limit each bullet to one sentence</li>
+          <li>Decide if you want to emphasize the companies you have worked for or your job titles. Be consistent</li>
+          <li>Put your education at the top if you are a recent graduate; otherwise, put it at the bottom</li>
+          <li>Use present tense for your current job and past tense for previous roles</li>
+          <li>The upper left corner of your resume is key. It is the first thing people see; make sure to use that space wisely</li>
+          <li>As you finalize your resume, scan it from the top-left corner down; confirm that your most important information and strongest roles appear in that prime visual area</li>
+        </ul>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s3-actionverbs">Action Verbs Reference</h3>
+        <p>Use these powerful verbs to strengthen your resume bullets. Organized by category to help you find the right word for any role.</p>
+
+        <div class="verb-section">
+          <div class="verb-section-label">A – B</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Accelerated</span><span class="verb-pill">Accepted</span><span class="verb-pill">Acclimated</span><span class="verb-pill">Accomplished</span><span class="verb-pill">Achieved</span><span class="verb-pill">Acquired</span><span class="verb-pill">Acted</span><span class="verb-pill">Actuated</span><span class="verb-pill">Adapted</span><span class="verb-pill">Addressed</span><span class="verb-pill">Adhered</span><span class="verb-pill">Adjusted</span><span class="verb-pill">Administered</span><span class="verb-pill">Admitted</span><span class="verb-pill">Advertised</span><span class="verb-pill">Advised</span><span class="verb-pill">Aided</span><span class="verb-pill">Allocated</span><span class="verb-pill">Amplified</span><span class="verb-pill">Analyzed</span><span class="verb-pill">Answered</span><span class="verb-pill">Anticipated</span><span class="verb-pill">Applied</span><span class="verb-pill">Appraised</span><span class="verb-pill">Approached</span><span class="verb-pill">Approved</span><span class="verb-pill">Arbitrated</span><span class="verb-pill">Arranged</span><span class="verb-pill">Articulated</span><span class="verb-pill">Assembled</span><span class="verb-pill">Assessed</span><span class="verb-pill">Assigned</span><span class="verb-pill">Assisted</span><span class="verb-pill">Ascertained</span><span class="verb-pill">Attained</span><span class="verb-pill">Attended</span><span class="verb-pill">Attracted</span><span class="verb-pill">Audited</span><span class="verb-pill">Authorized</span><span class="verb-pill">Automated</span><span class="verb-pill">Awarded</span><span class="verb-pill">Balanced</span><span class="verb-pill">Bargained</span><span class="verb-pill">Benchmarked</span><span class="verb-pill">Benefited</span><span class="verb-pill">Blended</span><span class="verb-pill">Blocked</span><span class="verb-pill">Bolstered</span><span class="verb-pill">Boosted</span><span class="verb-pill">Bought</span><span class="verb-pill">Branded</span><span class="verb-pill">Bridged</span><span class="verb-pill">Briefed</span><span class="verb-pill">Brought</span><span class="verb-pill">Budgeted</span><span class="verb-pill">Built</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">C – D</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Calculated</span><span class="verb-pill">Canvassed</span><span class="verb-pill">Capitalized</span><span class="verb-pill">Changed</span><span class="verb-pill">Channeled</span><span class="verb-pill">Charted</span><span class="verb-pill">Checked</span><span class="verb-pill">Clarified</span><span class="verb-pill">Classified</span><span class="verb-pill">Cleared</span><span class="verb-pill">Co-authored</span><span class="verb-pill">Coded</span><span class="verb-pill">Collaborated</span><span class="verb-pill">Collected</span><span class="verb-pill">Combined</span><span class="verb-pill">Comforted</span><span class="verb-pill">Commissioned</span><span class="verb-pill">Committed</span><span class="verb-pill">Communicated</span><span class="verb-pill">Compared</span><span class="verb-pill">Compiled</span><span class="verb-pill">Completed</span><span class="verb-pill">Composed</span><span class="verb-pill">Computed</span><span class="verb-pill">Conceived</span><span class="verb-pill">Conceptualized</span><span class="verb-pill">Conciliated</span><span class="verb-pill">Concluded</span><span class="verb-pill">Condensed</span><span class="verb-pill">Conducted</span><span class="verb-pill">Conferred</span><span class="verb-pill">Confronted</span><span class="verb-pill">Conserved</span><span class="verb-pill">Considered</span><span class="verb-pill">Consolidated</span><span class="verb-pill">Constructed</span><span class="verb-pill">Consulted</span><span class="verb-pill">Contacted</span><span class="verb-pill">Contracted</span><span class="verb-pill">Contrasted</span><span class="verb-pill">Controlled</span><span class="verb-pill">Converted</span><span class="verb-pill">Conveyed</span><span class="verb-pill">Convinced</span><span class="verb-pill">Cooperated</span><span class="verb-pill">Coordinated</span><span class="verb-pill">Cultivated</span><span class="verb-pill">Customized</span><span class="verb-pill">Dealt</span><span class="verb-pill">Debugged</span><span class="verb-pill">Decentralized</span><span class="verb-pill">Decided</span><span class="verb-pill">Decorated</span><span class="verb-pill">Decreased</span><span class="verb-pill">Deferred</span><span class="verb-pill">Defined</span><span class="verb-pill">Delegated</span><span class="verb-pill">Demonstrated</span><span class="verb-pill">Deprecated</span><span class="verb-pill">Described</span><span class="verb-pill">Designated</span><span class="verb-pill">Designed</span><span class="verb-pill">Detailed</span><span class="verb-pill">Detected</span><span class="verb-pill">Determined</span><span class="verb-pill">Developed</span><span class="verb-pill">Diagrammed</span><span class="verb-pill">Directed</span><span class="verb-pill">Discovered</span><span class="verb-pill">Discussed</span><span class="verb-pill">Displayed</span><span class="verb-pill">Dispatched</span><span class="verb-pill">Dissected</span><span class="verb-pill">Dissembled</span><span class="verb-pill">Disseminated</span><span class="verb-pill">Distributed</span><span class="verb-pill">Diversified</span><span class="verb-pill">Divested</span><span class="verb-pill">Documented</span><span class="verb-pill">Doubled</span><span class="verb-pill">Drafted</span><span class="verb-pill">Dramatized</span><span class="verb-pill">Drew</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">E – H</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Earned</span><span class="verb-pill">Edited</span><span class="verb-pill">Educated</span><span class="verb-pill">Elected</span><span class="verb-pill">Eliminated</span><span class="verb-pill">Emphasized</span><span class="verb-pill">Employed</span><span class="verb-pill">Empowered</span><span class="verb-pill">Enabled</span><span class="verb-pill">Encouraged</span><span class="verb-pill">Endorsed</span><span class="verb-pill">Enforced</span><span class="verb-pill">Engineered</span><span class="verb-pill">Enhanced</span><span class="verb-pill">Enlarged</span><span class="verb-pill">Enlightened</span><span class="verb-pill">Enlisted</span><span class="verb-pill">Enriched</span><span class="verb-pill">Ensured</span><span class="verb-pill">Established</span><span class="verb-pill">Estimated</span><span class="verb-pill">Evaluated</span><span class="verb-pill">Examined</span><span class="verb-pill">Exceeded</span><span class="verb-pill">Excelled</span><span class="verb-pill">Executed</span><span class="verb-pill">Exercised</span><span class="verb-pill">Exhibited</span><span class="verb-pill">Expanded</span><span class="verb-pill">Expedited</span><span class="verb-pill">Experienced</span><span class="verb-pill">Experimented</span><span class="verb-pill">Explained</span><span class="verb-pill">Explored</span><span class="verb-pill">Expressed</span><span class="verb-pill">Extended</span><span class="verb-pill">Extracted</span><span class="verb-pill">Extrapolated</span><span class="verb-pill">Fabricated</span><span class="verb-pill">Facilitated</span><span class="verb-pill">Familiarized</span><span class="verb-pill">Fashioned</span><span class="verb-pill">Figured</span><span class="verb-pill">Filed</span><span class="verb-pill">Financed</span><span class="verb-pill">Focused</span><span class="verb-pill">Forecasted</span><span class="verb-pill">Formalized</span><span class="verb-pill">Formed</span><span class="verb-pill">Formulated</span><span class="verb-pill">Fostered</span><span class="verb-pill">Founded</span><span class="verb-pill">Functioned</span><span class="verb-pill">Furnished</span><span class="verb-pill">Furthered</span><span class="verb-pill">Gained</span><span class="verb-pill">Garnered</span><span class="verb-pill">Gathered</span><span class="verb-pill">Gauged</span><span class="verb-pill">Gave</span><span class="verb-pill">Generated</span><span class="verb-pill">Governed</span><span class="verb-pill">Graduated</span><span class="verb-pill">Granted</span><span class="verb-pill">Grasped</span><span class="verb-pill">Greeted</span><span class="verb-pill">Grouped</span><span class="verb-pill">Guided</span><span class="verb-pill">Handled</span><span class="verb-pill">Headed</span><span class="verb-pill">Heightened</span><span class="verb-pill">Helped</span><span class="verb-pill">Honed</span><span class="verb-pill">Hosted</span><span class="verb-pill">Hired</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">I – M</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Identified</span><span class="verb-pill">Illuminated</span><span class="verb-pill">Illustrated</span><span class="verb-pill">Imagined</span><span class="verb-pill">Implemented</span><span class="verb-pill">Improved</span><span class="verb-pill">Improvised</span><span class="verb-pill">Inaugurated</span><span class="verb-pill">Incorporated</span><span class="verb-pill">Increased</span><span class="verb-pill">Incurred</span><span class="verb-pill">Indexed</span><span class="verb-pill">Individualized</span><span class="verb-pill">Indoctrinated</span><span class="verb-pill">Induced</span><span class="verb-pill">Influenced</span><span class="verb-pill">Informed</span><span class="verb-pill">Initiated</span><span class="verb-pill">Inquired</span><span class="verb-pill">Insured</span><span class="verb-pill">Inspired</span><span class="verb-pill">Installed</span><span class="verb-pill">Instigated</span><span class="verb-pill">Instructed</span><span class="verb-pill">Integrated</span><span class="verb-pill">Interacted</span><span class="verb-pill">Interfaced</span><span class="verb-pill">Interpreted</span><span class="verb-pill">Intervened</span><span class="verb-pill">Introduced</span><span class="verb-pill">Invented</span><span class="verb-pill">Investigated</span><span class="verb-pill">Involved</span><span class="verb-pill">Issued</span><span class="verb-pill">Joined</span><span class="verb-pill">Judged</span><span class="verb-pill">Justified</span><span class="verb-pill">Kept</span><span class="verb-pill">Keynoted</span><span class="verb-pill">Launched</span><span class="verb-pill">Led</span><span class="verb-pill">Learned</span><span class="verb-pill">Lectured</span><span class="verb-pill">Lessened</span><span class="verb-pill">Leveraged</span><span class="verb-pill">Licensed</span><span class="verb-pill">Limited</span><span class="verb-pill">Linked</span><span class="verb-pill">Logged</span><span class="verb-pill">Liquidated</span><span class="verb-pill">Loaded</span><span class="verb-pill">Located</span><span class="verb-pill">Made</span><span class="verb-pill">Maintained</span><span class="verb-pill">Managed</span><span class="verb-pill">Mandated</span><span class="verb-pill">Manipulated</span><span class="verb-pill">Manufactured</span><span class="verb-pill">Mapped</span><span class="verb-pill">Marked</span><span class="verb-pill">Maximized</span><span class="verb-pill">Measured</span><span class="verb-pill">Mediated</span><span class="verb-pill">Memorized</span><span class="verb-pill">Mentored</span><span class="verb-pill">Merchandised</span><span class="verb-pill">Merged</span><span class="verb-pill">Merited</span><span class="verb-pill">Minimized</span><span class="verb-pill">Mobilized</span><span class="verb-pill">Modeled</span><span class="verb-pill">Moderated</span><span class="verb-pill">Modernized</span><span class="verb-pill">Modified</span><span class="verb-pill">Monitored</span><span class="verb-pill">Monopolized</span><span class="verb-pill">Motivated</span><span class="verb-pill">Multiplied</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">N – Q</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Named</span><span class="verb-pill">Narrated</span><span class="verb-pill">Navigated</span><span class="verb-pill">Negotiated</span><span class="verb-pill">Netted</span><span class="verb-pill">Neutralized</span><span class="verb-pill">Nominated</span><span class="verb-pill">Normalized</span><span class="verb-pill">Notified</span><span class="verb-pill">Nurtured</span><span class="verb-pill">Observed</span><span class="verb-pill">Obtained</span><span class="verb-pill">Offered</span><span class="verb-pill">Officiated</span><span class="verb-pill">Offset</span><span class="verb-pill">Opened</span><span class="verb-pill">Operated</span><span class="verb-pill">Optimized</span><span class="verb-pill">Orchestrated</span><span class="verb-pill">Organized</span><span class="verb-pill">Originated</span><span class="verb-pill">Outlined</span><span class="verb-pill">Overhauled</span><span class="verb-pill">Overcame</span><span class="verb-pill">Oversaw</span><span class="verb-pill">Ordered</span><span class="verb-pill">Owned</span><span class="verb-pill">Paced</span><span class="verb-pill">Packaged</span><span class="verb-pill">Paid</span><span class="verb-pill">Participated</span><span class="verb-pill">Partnered</span><span class="verb-pill">Patterned</span><span class="verb-pill">Penetrated</span><span class="verb-pill">Perceived</span><span class="verb-pill">Performed</span><span class="verb-pill">Permitted</span><span class="verb-pill">Persuaded</span><span class="verb-pill">Photographed</span><span class="verb-pill">Piloted</span><span class="verb-pill">Pioneered</span><span class="verb-pill">Planned</span><span class="verb-pill">Predicted</span><span class="verb-pill">Prepared</span><span class="verb-pill">Presented</span><span class="verb-pill">Preserved</span><span class="verb-pill">Presided</span><span class="verb-pill">Prevented</span><span class="verb-pill">Prioritized</span><span class="verb-pill">Probed</span><span class="verb-pill">Problem-solved</span><span class="verb-pill">Processed</span><span class="verb-pill">Produced</span><span class="verb-pill">Profiled</span><span class="verb-pill">Programmed</span><span class="verb-pill">Projected</span><span class="verb-pill">Promoted</span><span class="verb-pill">Prompted</span><span class="verb-pill">Proofread</span><span class="verb-pill">Proposed</span><span class="verb-pill">Protected</span><span class="verb-pill">Proved</span><span class="verb-pill">Provided</span><span class="verb-pill">Publicized</span><span class="verb-pill">Published</span><span class="verb-pill">Purchased</span><span class="verb-pill">Pursued</span><span class="verb-pill">Quadrupled</span><span class="verb-pill">Qualified</span><span class="verb-pill">Queried</span><span class="verb-pill">Questioned</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">R – S</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Raised</span><span class="verb-pill">Ranked</span><span class="verb-pill">Rated</span><span class="verb-pill">Received</span><span class="verb-pill">Recognized</span><span class="verb-pill">Recommended</span><span class="verb-pill">Reconciled</span><span class="verb-pill">Recorded</span><span class="verb-pill">Recovered</span><span class="verb-pill">Recruited</span><span class="verb-pill">Rectified</span><span class="verb-pill">Redesigned</span><span class="verb-pill">Reduced</span><span class="verb-pill">Referred</span><span class="verb-pill">Refined</span><span class="verb-pill">Renegotiated</span><span class="verb-pill">Regained</span><span class="verb-pill">Registered</span><span class="verb-pill">Regulated</span><span class="verb-pill">Rehabilitated</span><span class="verb-pill">Remodeled</span><span class="verb-pill">Renewed</span><span class="verb-pill">Reorganized</span><span class="verb-pill">Repaired</span><span class="verb-pill">Replaced</span><span class="verb-pill">Reported</span><span class="verb-pill">Represented</span><span class="verb-pill">Requested</span><span class="verb-pill">Reserved</span><span class="verb-pill">Researched</span><span class="verb-pill">Resolved</span><span class="verb-pill">Responded</span><span class="verb-pill">Restored</span><span class="verb-pill">Restructured</span><span class="verb-pill">Retrieved</span><span class="verb-pill">Revamped</span><span class="verb-pill">Revealed</span><span class="verb-pill">Reviewed</span><span class="verb-pill">Revised</span><span class="verb-pill">Revitalized</span><span class="verb-pill">Revolutionized</span><span class="verb-pill">Rewarded</span><span class="verb-pill">Salvaged</span><span class="verb-pill">Scanned</span><span class="verb-pill">Scheduled</span><span class="verb-pill">Screened</span><span class="verb-pill">Searched</span><span class="verb-pill">Secured</span><span class="verb-pill">Segmented</span><span class="verb-pill">Selected</span><span class="verb-pill">Separated</span><span class="verb-pill">Served</span><span class="verb-pill">Serviced</span><span class="verb-pill">Set goals</span><span class="verb-pill">Settled</span><span class="verb-pill">Shaped</span><span class="verb-pill">Shortened</span><span class="verb-pill">Showed</span><span class="verb-pill">Signed</span><span class="verb-pill">Simplified</span><span class="verb-pill">Sold</span><span class="verb-pill">Solicited</span><span class="verb-pill">Solved</span><span class="verb-pill">Sorted</span><span class="verb-pill">Sparked</span><span class="verb-pill">Spearheaded</span><span class="verb-pill">Specialized</span><span class="verb-pill">Specified</span><span class="verb-pill">Spoke</span><span class="verb-pill">Sponsored</span><span class="verb-pill">Spread</span><span class="verb-pill">Stabilized</span><span class="verb-pill">Staffed</span><span class="verb-pill">Staged</span><span class="verb-pill">Standardized</span><span class="verb-pill">Started</span><span class="verb-pill">Steered</span><span class="verb-pill">Stimulated</span><span class="verb-pill">Strategized</span><span class="verb-pill">Streamlined</span><span class="verb-pill">Strengthened</span><span class="verb-pill">Stressed</span><span class="verb-pill">Structured</span><span class="verb-pill">Studied</span><span class="verb-pill">Submitted</span><span class="verb-pill">Substantiated</span><span class="verb-pill">Substituted</span><span class="verb-pill">Succeeded</span><span class="verb-pill">Suggested</span><span class="verb-pill">Summarized</span><span class="verb-pill">Superseded</span><span class="verb-pill">Supervised</span><span class="verb-pill">Supplemented</span><span class="verb-pill">Supplied</span><span class="verb-pill">Supported</span><span class="verb-pill">Surpassed</span><span class="verb-pill">Surveyed</span><span class="verb-pill">Synchronized</span><span class="verb-pill">Synthesized</span><span class="verb-pill">Systematized</span>
+          </div>
+        </div>
+
+        <div class="verb-section">
+          <div class="verb-section-label">T – Z</div>
+          <div class="verb-grid">
+            <span class="verb-pill">Tabulated</span><span class="verb-pill">Tackled</span><span class="verb-pill">Tailored</span><span class="verb-pill">Talked</span><span class="verb-pill">Tallied</span><span class="verb-pill">Targeted</span><span class="verb-pill">Taught</span><span class="verb-pill">Learned</span><span class="verb-pill">Terminated</span><span class="verb-pill">Tested</span><span class="verb-pill">Tightened</span><span class="verb-pill">Topped</span><span class="verb-pill">Totaled</span><span class="verb-pill">Traced</span><span class="verb-pill">Tracked</span><span class="verb-pill">Traded</span><span class="verb-pill">Transacted</span><span class="verb-pill">Transcribed</span><span class="verb-pill">Transferred</span><span class="verb-pill">Transformed</span><span class="verb-pill">Transitioned</span><span class="verb-pill">Translated</span><span class="verb-pill">Transmitted</span><span class="verb-pill">Transported</span><span class="verb-pill">Traveled</span><span class="verb-pill">Treated</span><span class="verb-pill">Tripled</span><span class="verb-pill">Troubleshot</span><span class="verb-pill">Turned</span><span class="verb-pill">Tutored</span><span class="verb-pill">Underlined</span><span class="verb-pill">Underscored</span><span class="verb-pill">Underwrote</span><span class="verb-pill">Unified</span><span class="verb-pill">Updated</span><span class="verb-pill">Upgraded</span><span class="verb-pill">Upheld</span><span class="verb-pill">Urged</span><span class="verb-pill">Utilized</span><span class="verb-pill">Validated</span><span class="verb-pill">Valued</span><span class="verb-pill">Vaulted</span><span class="verb-pill">Verified</span><span class="verb-pill">Viewed</span><span class="verb-pill">Visualized</span><span class="verb-pill">Voiced</span><span class="verb-pill">Volunteered</span><span class="verb-pill">Weathered</span><span class="verb-pill">Weighed</span><span class="verb-pill">Withstood</span><span class="verb-pill">Won</span><span class="verb-pill">Worked</span><span class="verb-pill">Wove</span><span class="verb-pill">Wrote</span><span class="verb-pill">Yielded</span>
+          </div>
+        </div>
+
+        <br>
+        <p style="font-size:13px; color:var(--text-muted);">Source: BYU Career Services — careers.byu.edu</p>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           STEP 4
+      ════════════════════════════════════════ -->
+      <section class="guide-step" id="step4">
+        <div class="step-header">
+          <span class="step-num">Step 4</span>
+          <div>
+            <h2 class="step-title">Prep for Interviews
+              <small>Your story, your thesis, and how to perform</small>
+            </h2>
+          </div>
+        </div>
+
+        <h3 class="section-anchor" id="s4-story">Your Interview Story</h3>
+
+        <p>An interview is not a test of your entire life history. It is a focused story about the part of your life that is relevant to this opportunity. You control that story.</p>
+        <p>Your interview story should have three parts:</p>
+
+        <div class="obn-grid">
+          <div class="obn-card">
+            <div class="obn-card-label">Origin</div>
+            <p>What set you on the path that led you to this kind of work? What first drew you toward solving problems, helping people, or working with complex information?</p>
+          </div>
+          <div class="obn-card">
+            <div class="obn-card-label">Bridge</div>
+            <p>The key experiences where you developed the skills this role needs: learning quickly, communicating clearly, handling difficult situations, working remotely, managing your time, improving systems.</p>
+          </div>
+          <div class="obn-card">
+            <div class="obn-card-label">Now</div>
+            <p>Why this company, why this role, and why this opportunity is the logical next step for you right now.</p>
+          </div>
+        </div>
+
+        <p>Use the Origin–Bridge–Now structure to keep your story focused on what matters for this role, not your full life story.</p>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s4-thesis">Controlling the Narrative: Your Thesis</h3>
+
+        <p>To control the narrative, you need a clear main thesis about who you are professionally. Everything you say in the interview should tie back to this thesis so your story feels coherent, you are easy to remember, and you make it clear why they should hire you.</p>
+        <p>Think about your thesis in three levels:</p>
+
+        <div class="thesis-grid">
+          <div class="thesis-card">
+            <div class="thesis-card-level">One Word</div>
+            <div class="thesis-card-desc">If you had to describe yourself professionally in a single word, what would it be?</div>
+            <div class="thesis-card-example">Builder · Connector · Problem-Solver · Analyst · Teacher</div>
+          </div>
+          <div class="thesis-card">
+            <div class="thesis-card-level">One Sentence</div>
+            <div class="thesis-card-desc">Turn that word into a clear, memorable sentence that captures your brand.</div>
+            <div class="thesis-card-example">"I am a problem-solver who turns complex systems into simple solutions for people."</div>
+          </div>
+          <div class="thesis-card">
+            <div class="thesis-card-level">One Paragraph</div>
+            <div class="thesis-card-desc">Expand that sentence into a short paragraph that becomes your core story. Use it for "Tell me about yourself."</div>
+            <div class="thesis-card-example">Everything else in the interview should connect back to it.</div>
+          </div>
+        </div>
+
+        <p>Keep your one word, one sentence, and one paragraph simple, true, and memorable.</p>
+
+        <h4 class="subsection-title">Key Themes (Examples)</h4>
+        <p>You do not have to use these specific themes. The examples below show the kind of concise, focused strengths you might choose. Your own themes should match who you actually are, but they must be simple and easy to remember.</p>
+        <ul>
+          <li><strong>Subject Matter Expertise:</strong> I quickly absorb and master complex information and turn it into clear, simple explanations for others. Use this if you are great at learning, understanding systems, and explaining them.</li>
+          <li><strong>Empathetic Connection:</strong> I build trust quickly by listening first, understanding people's concerns, and then tailoring my solutions to what matters most to them. Use this if your strength is relationships, listening, and trust-building.</li>
+          <li><strong>Big Picture Focus:</strong> I do not just fix the immediate problem; I look for long-term, win–win solutions and better systems. Use this if you naturally think about outcomes, improvements, and strategy.</li>
+        </ul>
+        <p>Whether you choose these examples or your own, your themes must be true to you, simple and memorable, and every story you tell should support one or more of your themes so your narrative is consistent.</p>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s4-examples">Example Origin Stories</h3>
+
+        <div class="story-card">
+          <div class="story-card-label">Example Story</div>
+          <div class="story-card-name">Justin — Problem-Solver / Subject Matter Expert</div>
+          <div class="story-levels">
+            <div class="story-level">
+              <span class="story-level-tag">One Word</span>
+              <p>Problem-Solver</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">One Sentence</span>
+              <p>I am a problem-solver who loves turning complex systems into clean, reliable solutions.</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">Tell Me About Yourself</span>
+              <p>Hello, my name is Justin. I thrive on solving complex puzzles, and this is what draws me to computer programming. I take pride in writing code that is robust, clean, and well-structured. My interest in technology began during my childhood on a large chicken farm, where I was constantly seeking more efficient ways to automate processes and reduce system errors. That hands-on experience with improving systems, whether it was farm operations or now software applications, has shaped my approach: I dive deep into how things work, fix issues at the root, and build solutions that last. I am excited to bring that same mindset to this role and continue exploring ways to enhance systems and solve problems in a meaningful way.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-label">Example Story</div>
+          <div class="story-card-name">Nathan — Purpose-Driven Public Servant</div>
+          <div class="story-levels">
+            <div class="story-level">
+              <span class="story-level-tag">One Word</span>
+              <p>Servant-Leader</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">One Sentence</span>
+              <p>I am a proactive, purpose-driven public servant who wants to use government to create real change for communities.</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">Tell Me About Yourself</span>
+              <p>Hi, I am Nathan, and I am a self-starter with a passion for being a proactive, purposeful, and trustworthy public servant. Growing up, I had always heard the stereotypes that government is ineffective and wasteful. However, I was inspired to become a public servant after reading about the transformation of Medellín, Colombia. Once one of the most dangerous cities in the world, it was transformed through strong leadership and initiatives in education, public transportation, and human services. That story showed me how effective public service can change people's lives. Since then, I have focused on building the skills and experience to contribute to that kind of positive change in my own community.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:14px; color:var(--text-muted);">Use these examples as models for structure and clarity. Your own story should be based on your real experiences and aligned with the role you are pursuing.</p>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s4-prep">Pre-Interview Preparation</h3>
+
+        <div class="prep-checklist">
+          <div class="prep-checklist-title">Technology Check (Zoom)</div>
+          <ul>
+            <li>Download and test the latest version of Zoom</li>
+            <li>Check your audio, video, and internet connection in advance</li>
+            <li>Make sure your background is professional or at least neutral and uncluttered</li>
+          </ul>
+        </div>
+
+        <div class="prep-checklist">
+          <div class="prep-checklist-title">Company Research</div>
+          <ul>
+            <li>Review the company's history, mission, and services</li>
+            <li>Note anything that connects to your own values or experience (service, reliability, innovation, or growth)</li>
+          </ul>
+        </div>
+
+        <div class="prep-checklist">
+          <div class="prep-checklist-title">Understand the Job Description</div>
+          <ul>
+            <li>Be ready to talk about how you will explain complex information clearly over Zoom</li>
+            <li>Prepare examples of supporting clients with patience, clarity, and professionalism</li>
+            <li>Be prepared to discuss staying organized and productive in a remote environment</li>
+          </ul>
+        </div>
+
+        <div class="prep-checklist">
+          <div class="prep-checklist-title">Prepare Your Questions</div>
+          <ul>
+            <li>Can you tell me more about the daily training and support provided?</li>
+            <li>What does success in this role look like at 90 days and at one year?</li>
+            <li>How does the company approach growth opportunities, and what does that look like for high performers?</li>
+            <li>What are the most common challenges faced in this role, and how do you support people through them?</li>
+            <li>How do your top performers approach client education, especially over Zoom?</li>
+          </ul>
+        </div>
+
+        <div class="prep-checklist">
+          <div class="prep-checklist-title">Professional Appearance &amp; Timing</div>
+          <ul>
+            <li>Wear business casual attire</li>
+            <li>Ensure your clothing, lighting, and background present a professional image on Zoom</li>
+            <li>Plan to join the interview 5 minutes early</li>
+            <li>Have a notepad ready with your thesis, key themes, SAR stories, and questions for the interviewer</li>
+          </ul>
+        </div>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s4-sar">Interview Strategy: SAR Method</h3>
+
+        <p>Use the SAR method to structure your answers, especially for behavioral questions:</p>
+
+        <div class="sar-table-wrap">
+          <table class="sar-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>What to Do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Situation</td>
+                <td>Set the context. Where were you working? What was happening?</td>
+              </tr>
+              <tr>
+                <td>Action</td>
+                <td>Describe what you personally did. Focus on your decisions, behavior, and communication.</td>
+              </tr>
+              <tr>
+                <td>Result</td>
+                <td>Share the outcome, including any positive impact, ideally with numbers or concrete results.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-label">SAR Example</div>
+          <div class="story-card-name">Handling a Difficult Customer</div>
+          <div class="story-levels">
+            <div class="story-level">
+              <span class="story-level-tag">Question</span>
+              <p>Tell me about a time when you had to handle a difficult customer.</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">Situation</span>
+              <p>In my role as a customer service representative, a customer called in very upset about an issue with their order and felt they had not been heard in a previous interaction.</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">Action</span>
+              <p>I let them explain the situation without interrupting, repeated back what I heard to show I understood, and apologized for the frustration they experienced, even though the issue wasn't caused by my team. Then I worked with them to find a solution that met their needs.</p>
+            </div>
+            <div class="story-level">
+              <span class="story-level-tag">Result</span>
+              <p>The customer calmed down, thanked me for listening, and ended the call satisfied. They later left a positive review mentioning the service recovery specifically.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="content-divider" />
+
+        <h3 class="section-anchor" id="s4-cheatsheet">Interview Cheat Sheets</h3>
+        <p>Keep these references handy when preparing for your interviews:</p>
+
+        <div class="cheat-sheet-grid">
+          <div>
+            <p style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Job Interview Cheat Sheet</p>
+            <img src="job-interview-cheat-sheet.jpeg" alt="Job Interview Cheat Sheet" class="cheat-sheet-img" data-lightbox />
+          </div>
+          <div>
+            <p style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">How to Answer Tough Interview Questions</p>
+            <img src="how-to-answer-tough-interview-questions.jpeg" alt="How to Answer Tough Interview Questions" class="cheat-sheet-img" data-lightbox />
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox-overlay">
+    <div class="lightbox-img-wrap">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-brand">Machines, Money &amp; Meaning</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">A Production of River Beacon Consulting</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item"><a href="mailto:team@machinesmoneymeaning.com">team@machinesmoneymeaning.com</a></span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('mmm-theme', theme);
+    }
+    const saved = localStorage.getItem('mmm-theme');
+    if (saved) setTheme(saved);
+    else toggle.textContent = '☀️';
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    
+
+
+
+
+    // Lightbox
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('[data-lightbox]').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightboxOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxOverlay.addEventListener('click', e => { if (e.target === lightboxOverlay) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Sidebar active state via IntersectionObserver
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const anchors = document.querySelectorAll('[id^="s"]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          sidebarLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    anchors.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

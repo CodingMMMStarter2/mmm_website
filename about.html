@@ -6,7 +6,7 @@
   <title>About — Machines, Money &amp; Meaning</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { --orange: #D97638; --orange-soft: #E8A574; }
@@ -61,13 +61,12 @@
     #theme-toggle:hover { transform: scale(1.1); box-shadow: 0 4px 20px rgba(217,118,56,0.35); }
 
     .page-header { padding-top: 64px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
-    .page-header-inner { max-width: 1200px; margin: 0 auto; padding: 72px 48px 56px; }
-    .page-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
-    .page-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--orange); }
-    .page-title { font-family: 'Poppins', sans-serif; font-size: clamp(28px, 4vw, 52px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--text-primary); margin-bottom: 16px; }
-    .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 580px; line-height: 1.7; }
+    .page-header-inner { max-width: 1200px; margin: 0 auto; padding: 72px 48px 56px; display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
+    .page-header-text { flex: 1; }
+    .page-title { font-family: 'Poppins', sans-serif; font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--text-primary); margin-bottom: 16px; }
+    .page-desc { font-size: 17px; color: var(--text-secondary); max-width: 520px; line-height: 1.7; }
 
-    .content-wrap { max-width: 860px; margin: 0 auto; padding: 72px 48px 100px; }
+    .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 100px; }
 
     /* Problem statement */
     .problem-block {
@@ -119,13 +118,14 @@
       font-size: 14px; color: var(--text-secondary); line-height: 1.7;
     }
 
-    footer {
-      padding: 48px; max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid var(--border);
-    }
-    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: var(--text-primary); letter-spacing: -0.01em; }
-    .footer-credit { font-size: 12px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 28px 48px; display: flex; justify-content: center; }
+    .footer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .footer-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+    .footer-item { font-size: 12px; color: var(--text-muted); }
+    .footer-item a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-item a:hover { color: var(--orange); }
+    .footer-divider { width: 1px; height: 11px; background: var(--border); opacity: 0.8; flex-shrink: 0; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -134,7 +134,7 @@
 
     @media (max-width: 900px) {
       nav { padding: 0 24px; } .nav-links { display: none; }
-      .page-header-inner { padding: 56px 24px 40px; }
+      .page-header-inner { padding: 56px 24px 40px; flex-direction: column; }
       .content-wrap { padding: 48px 24px 72px; }
       footer { flex-direction: column; gap: 16px; text-align: center; }
     }
@@ -159,9 +159,11 @@
 
   <div class="page-header">
     <div class="page-header-inner">
-      <p class="page-eyebrow fade-up">Our principles</p>
-      <h1 class="page-title fade-up delay-1">How We Deliver Content<br>— and Why It's Different</h1>
-      <p class="page-desc fade-up delay-2">These principles guide how we create, communicate, and build a relationship with you based on trust, value, and respect.</p>
+      <div class="page-header-text">
+        <span class="page-icon fade-up" style="color:var(--orange); margin-bottom:20px; display:block; line-height:0;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16.5" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="13" font-weight="400" fill="currentColor" text-anchor="middle" stroke="none">i</text></svg></span>
+        <h1 class="page-title fade-up delay-1">About</h1>
+        <p class="page-desc fade-up delay-2">Our creator principles: how we deliver content and why it's different. These guide how we create, communicate, and build a relationship with you based on trust, value, and respect.</p>
+      </div>
     </div>
   </div>
 
@@ -180,7 +182,7 @@
         <div class="principle-num">01</div>
         <div>
           <div class="principle-title">Less is More</div>
-          <div class="principle-desc">We don't produce content for the algorithm or to stay relevant — we create only when we have something new and meaningful to share.</div>
+          <div class="principle-desc">We don't produce content for the algorithm or to stay relevant. We create only when we have something new and meaningful to share.</div>
         </div>
       </div>
 
@@ -188,7 +190,7 @@
         <div class="principle-num">02</div>
         <div>
           <div class="principle-title">Timeless Over Trending</div>
-          <div class="principle-desc">We focus on protocols (not platforms), principles (not people), and policy (not politicians) — because what lasts is systems, not personalities or trends.</div>
+          <div class="principle-desc">We focus on protocols (not platforms), principles (not people), and policy (not politicians), because what lasts is systems, not personalities or trends.</div>
         </div>
       </div>
 
@@ -196,7 +198,7 @@
         <div class="principle-num">03</div>
         <div>
           <div class="principle-title">Simplicity and Practicality</div>
-          <div class="principle-desc">We break down complicated topics into simple, actionable principles — because complexity is the enemy of execution and the purpose of knowledge is action.</div>
+          <div class="principle-desc">We break down complicated topics into simple, actionable principles, because complexity is the enemy of execution and the purpose of knowledge is action.</div>
         </div>
       </div>
 
@@ -204,7 +206,7 @@
         <div class="principle-num">04</div>
         <div>
           <div class="principle-title">Optimism Over Fear</div>
-          <div class="principle-desc">Our approach is positive, practical, and logical — not fear-mongering, doom-scrolling, or rage-baiting.</div>
+          <div class="principle-desc">Our approach is positive, practical, and logical, not fear-mongering, doom-scrolling, or rage-baiting.</div>
         </div>
       </div>
 
@@ -212,7 +214,7 @@
         <div class="principle-num">05</div>
         <div>
           <div class="principle-title">Built to Last</div>
-          <div class="principle-desc">We're not optimizing for this month's metrics or chasing viral moments — we're building something that compounds over years.</div>
+          <div class="principle-desc">We're not optimizing for this month's metrics or chasing viral moments. We're building something that compounds over years.</div>
         </div>
       </div>
     </div>
@@ -225,7 +227,7 @@
         <div class="principle-num">06</div>
         <div>
           <div class="principle-title">We Respect Your Attention</div>
-          <div class="principle-desc">We'll reach out a maximum of 12 times per year — because if your content is meaningful, you don't need to spam people to stay relevant.</div>
+          <div class="principle-desc">We'll reach out a maximum of 12 times per year, because if your content is meaningful, you don't need to spam people to stay relevant.</div>
         </div>
       </div>
 
@@ -241,20 +243,20 @@
         <div class="principle-num">08</div>
         <div>
           <div class="principle-title">You Control the Connection</div>
-          <div class="principle-desc">Email, RSS, Fountain, or Nostr — you choose how to connect, and no platform can deplatform you or censor our relationship.</div>
+          <div class="principle-desc">Email, RSS, Fountain, or Nostr. You choose how to connect, and no platform can deplatform you or censor our relationship.</div>
         </div>
       </div>
     </div>
 
     <!-- How We Make Money -->
     <div class="principles-section">
-      <div class="section-heading">How We Make Money — and Keep Our Independence</div>
+      <div class="section-heading">How We Make Money and Keep Our Independence</div>
 
       <div class="principle">
         <div class="principle-num">09</div>
         <div>
           <div class="principle-title">Information Is Free</div>
-          <div class="principle-desc">All our articles, podcasts, and guides are free — because knowledge shouldn't be paywalled or gatekept.</div>
+          <div class="principle-desc">All our articles, podcasts, and guides are free, because knowledge shouldn't be paywalled or gatekept.</div>
         </div>
       </div>
 
@@ -262,7 +264,7 @@
         <div class="principle-num">10</div>
         <div>
           <div class="principle-title">Honest Monetization</div>
-          <div class="principle-desc">We sustain our work through consulting services, voluntary support (value-for-value), and transparent affiliate links for products we actually use — not ads or sponsored content.</div>
+          <div class="principle-desc">We sustain our work through consulting services, voluntary support (value-for-value), and transparent affiliate links for products we actually use, not ads or sponsored content.</div>
         </div>
       </div>
     </div>
@@ -270,8 +272,17 @@
   </div>
 
   <footer>
-    <div class="footer-brand">MACHINES, MONEY &amp; MEANING</div>
-    <div class="footer-credit">A production of River Beacon Consulting · <a href="mailto:team@machinesmoneymeaning.com" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text-muted)'">team@machinesmoneymeaning.com</a></div>
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-brand">Machines, Money &amp; Meaning</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">A Production of River Beacon Consulting</span>
+        <div class="footer-divider"></div>
+        <span class="footer-item"><a href="mailto:team@machinesmoneymeaning.com">team@machinesmoneymeaning.com</a></span>
+        <div class="footer-divider"></div>
+        <span class="footer-item">All rights reserved</span>
+      </div>
+    </div>
   </footer>
 
   <script>
