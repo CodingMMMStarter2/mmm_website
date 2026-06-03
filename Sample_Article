@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Case For Optimism In The Latter Days | Duets of Devotion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #1A2B45;
+            --color-secondary: #6B7C93;
+            --color-accent: #C5A059;
+            --color-bg: #F9F7F2;
+            --color-text: #2C2C2C;
+            --color-muted: #889299;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-primary);
+        }
+
+        h1 { font-size: 3em; margin-bottom: 0.5em; letter-spacing: -0.5px; }
+        h2 { font-size: 2.2em; margin-top: 3em; margin-bottom: 1em; border-bottom: 1px solid var(--color-accent); padding-bottom: 10px; display: inline-block; }
+        h3 { font-size: 1.6em; margin-top: 2em; margin-bottom: 0.8em; color: var(--color-secondary); }
+        h4 { font-size: 1.2em; margin-top: 1.5em; margin-bottom: 0.5em; color: var(--color-primary); }
+        p { margin-bottom: 1.5em; }
+        
+        strong { color: var(--color-primary); font-weight: 600; }
+        em { font-style: italic; color: var(--color-accent); }
+
+        .article-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        .article-preview {
+            background: var(--color-bg);
+            padding: 60px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .article-meta {
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.75em;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .article-body {
+            font-family: 'Lora', serif;
+            font-size: 1.15em;
+            color: var(--color-text);
+        }
+
+        .article-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 8px;
+            margin-top: 50px;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: var(--color-secondary);
+            margin-top: 35px;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--color-accent);
+            padding-left: 30px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.15em;
+            color: var(--color-primary);
+            background: rgba(197, 160, 89, 0.05);
+            padding: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .article-body blockquote p {
+            margin-bottom: 0;
+        }
+
+        .article-body blockquote .citation {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            font-size: 0.85em;
+            color: var(--color-muted);
+        }
+
+        .pull-quote {
+            text-align: center;
+            margin: 60px 0;
+            padding: 0 20px;
+        }
+
+        .pull-quote span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 400;
+            color: var(--color-primary);
+            line-height: 1.3;
+        }
+
+        .pull-quote::after {
+            content: "✦";
+            display: block;
+            color: var(--color-accent);
+            margin-top: 20px;
+            font-size: 1.5em;
+        }
+
+        .aside-note {
+            background: #fafafa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-secondary);
+            margin: 30px 0;
+            font-size: 0.95em;
+        }
+
+        .aside-note strong {
+            color: var(--color-secondary);
+        }
+
+        .year-marker {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        .context-block {
+            background: rgba(107, 124, 147, 0.08);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .context-block strong {
+            color: var(--color-secondary);
+        }
+
+        .works-cited {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--color-secondary);
+        }
+
+        .works-cited h3 {
+            color: var(--color-primary);
+            margin-bottom: 25px;
+        }
+
+        .works-cited ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .works-cited li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            text-indent: -30px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .article-container { padding: 40px 20px; }
+            .article-preview { padding: 30px 20px; }
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.6em; }
+            .article-title { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="article-container">
+        <div class="article-preview">
+            <span class="article-meta">Faith &amp; Philosophy • March 2026</span>
+            <h1 class="article-title">A Case For Optimism In The Latter Days</h1>
+            
+            <div class="article-body">
+
+                <h2>Introduction</h2>
+
+                <p>I want to share a positive message with you today: Latter-day Saints can and should be optimistic about the future. We've received clear instruction on this topic. I'll share a few of my own thoughts, but I primarily want to share quotes from modern-day prophets and the ancient scriptures.</p>
+
+                <p>Let me start with a quote from the late Howard W. Hunter. I'll be quoting this same speech of his several times. He said:</p>
+
+                <blockquote>
+                    <p>I am here tonight to tell you that Despair, Doom, and Discouragement are not an acceptable view of life for a Latter-day Saint. I want you to know that there have always been some difficulties in mortal life and there always will be. But knowing what we know, and living as we are supposed to live, there really is no place, no excuse, for pessimism and despair. I reassure you that things have been worse and they will always get better. They always do—especially when we live and love the gospel of Jesus Christ and give it a chance to flourish in our lives. I want to say to all within the sound of my voice tonight that you have every reason in this world to be happy and to be optimistic and to be confident. Every generation since time began has had some things to overcome and some problems to work out. When these [difficult] experiences humble us and refine us and teach us and bless us, they can be powerful instruments in the hands of God to make us better people, to make us more grateful and more loving, to make us more considerate of other people in their own times of difficulty.</p>
+                    <span class="citation">(Hunter)</span>
+                </blockquote>
+
+                <p>This is a bold statement! He firmly declares that despair, doom, and discouragement are not an acceptable view of life for Latter-day Saints.</p>
+
+                <div class="aside-note">
+                    <p><strong>A note on mental illness:</strong> I do not believe President Hunter is condemning those who suffer from conditions like major depressive disorder. These disorders can significantly distort reality. I know this from personal experience. Such mental impairments can cast an inaccurate gloom over one's perspective on the state of the world and the future. President Hunter's main point is that we need to adopt a positive outlook on the future. He never condemned those with mental illness, nor did he suggest that a positive outlook alone could cure such an illness.</p>
+                </div>
+
+                <p>President Hunter's stance on the topic is clear: Be optimistic about the future! Not pessimistic!</p>
+
+                <p>Let's go through a few of the historic examples he shares, and I'll add a few of my own. Then let's consider the words of living prophets, since the words of a living prophet are more important and relevant than those of a dead prophet (Benson).</p>
+
+                <p>In this same speech, President Hunter added:</p>
+
+                <blockquote>
+                    <p>The scriptures... indicate that there will be seasons of time when the whole world will have some difficulty. We know that in our dispensation unrighteousness will, unfortunately, be quite evident, and it will bring its inevitable difficulties and pain and punishment. God will cut short that unrighteousness in his own due time, but our task is to live fully and faithfully and not worry ourselves sick about the woes of the world or when it will end. Our task is to have the gospel in our lives and to be a bright light, a city set upon a hill that reflects the beauty of the gospel of Jesus Christ and the joy and happiness that will always come to every people in every age who keep the commandments... I want to stress that these feelings [of fear] are not necessary for faithful Latter-day Saints, and they do not come from God.</p>
+                    <span class="citation">(Hunter)</span>
+                </blockquote>
+                
+                
+                
+                                <h2>A Sampling of History</h2>
+
+                <p>Now let's dive into some fascinating historical examples chronologically. Many of these events are US-centric, but they are relevant to all.</p>
+
+                <div class="year-marker">Year: 1905</div>
+
+                <div class="context-block">
+                    <p><strong>What was happening then?</strong> The violent Russian Revolution, a 7.8 magnitude earthquake in India, the Russo-Japanese War, and outbreaks of diseases like tuberculosis, cholera, and influenza were causing widespread suffering and death. Medical knowledge and treatments were limited, making these outbreaks even more devastating. If that wasn't enough, the big banking panic of 1907 in the USA hit just a few years later, causing people's money in the bank to disappear.</p>
+                    <p><em>What an awful time to be alive!</em></p>
+                </div>
+
+                <p>Here's a quote from Joseph F. Smith in 1905:</p>
+
+                <blockquote>
+                    <p>You do not need to worry in the least, the Lord will take care of you and bless you. He will also take care of His servants, and will bless them and help them to accomplish His purposes; and all the powers of darkness combined in earth and in hell cannot prevent it... He has stretched forth His hand to accomplish His purposes, and the arm of flesh cannot stay it. He will cut His work short in righteousness, and will hasten His purposes in His own time. It is only necessary to try with our might to keep pace with the onward progress of the work of the Lord, then God will preserve and protect us, and will prepare the way before us, that we shall live and multiply and replenish the earth and always do His will.</p>
+                    <span class="citation">(Smith 5–6)</span>
+                </blockquote>
+
+                <div class="year-marker">Year: 1942</div>
+
+                <div class="context-block">
+                    <p><strong>What was happening then?</strong> World War II was in full swing, bringing the horrors of the Holocaust, economic rationing, shortages, brutal battles, blanket bombing of cities, massive loss of life, and the displacement of people and refugees around the world. With over 75 million total deaths, it was a dark and devastating time.</p>
+                    <p><em>What an awful time to be alive!</em></p>
+                </div>
+
+                <p>Here's a quote from Elder John A. Widtsoe in 1942:</p>
+
+                <blockquote>
+                    <p>Above the roar of cannon and airplane, the maneuvers and plans of men, the Lord always determines the tide of battle. So far and no farther does He permit the evil one to go in his career to create human misery. The Lord is ever victorious; He is the Master to whose will Satan is subject. Though all hell may rage, and men may follow evil, the purposes of the Lord will not fail.</p>
+                    <span class="citation">(Widtsoe 34)</span>
+                </blockquote>
+
+                <h3>President Hunter's Personal Experiences in History</h3>
+
+                <p>I'll interject into the middle of this timeline to mention another quote from President Hunter:</p>
+
+                <blockquote>
+                    <p>In my lifetime I have seen two world wars plus Korea plus Vietnam and all that you are currently witnessing. I have worked my way through the depression and managed to go to law school while starting a young family at the same time.</p>
+                    <span class="citation">(Hunter)</span>
+                </blockquote>
+
+                <p>That sounds really challenging! Let's consider more of the historical context of what he mentioned. WWII ended in 1945 and the Korean War started just a few years later in 1950. Men from the U.S. were still being drafted, whether they liked it or not, to go fight that war. The Korean war lasted three years and took the lives of over 2.5 million people. Shortly after the Korean War, the Vietnam War began, lasting from 1955 to 1975, though the peak intensity only lasted for a few of those years. Again, there was a mandatory draft for U.S. men. Over 1.1 million people died in that war. At the time President Hunter gave this address (1993) there was also a war, with widespread ethnic cleansing, raging in Bosnia.</p>
+
+                <p>Now let's return to our original timeline and the associated details...</p>
+
+                <div class="year-marker">Year: 1966</div>
+
+                <div class="context-block">
+                    <p><strong>What was happening then?</strong> The Vietnam War was escalating, the sexual revolution was in full swing, and major violence erupted in the form of riots, protests, and attacks on civil rights activists. The Cuban Missile Crisis had the world on edge, with the Soviet Union apparently poised to launch missiles from Cuba that could reach the U.S. quickly and kill millions. We also saw the assassinations of the Kennedy Brothers, civil rights leaders Malcolm X and Martin Luther King Jr, and rough economic times hit in 1969.</p>
+                    <p><em>What an awful time to be alive!</em> At least some great music was being made by the Beatles, the Rolling Stones, and Jimi Hendrix.</p>
+                </div>
+
+                <p>Here's a quote from Elder Marion G. Romney from 1966:</p>
+
+                <blockquote>
+                    <p>Naturally, believing Christians, even those who have a mature faith in the gospel, are concerned and disturbed by the lowering clouds on the horizon. But they need not be surprised or frantic about their portent, for, as has already been said, at the very beginning of this last dispensation the Lord made it abundantly clear that through the tribulations and calamity that he foresaw and foretold and that we now see coming upon us, there would be a people who, through acceptance and obedience to the gospel, would be able to recognize and resist the powers of evil, build up the promised Zion, and prepare to meet the Christ and be with him in the blessed millennium. And we know further that it is possible for every one of us, who will, to have a place among those people. It is this assurance and this expectation that gives us understanding of the Lord's admonition, 'be not troubled.'</p>
+                    <span class="citation">(Romney 53–54)</span>
+                </blockquote>
+                
+                
+                                <div class="year-marker">Year: 1975</div>
+
+                <div class="context-block">
+                    <p><strong>What was happening then?</strong> The world was in turmoil with an oil crisis in the Middle East causing massive shortages and long gas lines in the USA. The economy was in a state of stagflation, a nasty combination of high inflation and slow economic growth. The tragic Munich massacre at the 1972 Olympics in Germany left a dark mark on the world. The Northern Ireland conflict was raging, and Iran was in the midst of a significant political upheaval. There was also the Watergate scandal in the US, which was unprecedented and shocking. If you're not familiar with these events, a quick encyclopedia search will fill you in.</p>
+                    <p><em>What an awful time to be alive!</em></p>
+                </div>
+
+                <p>However, 1975 was also the year that the legendary rock band Heart burst onto the scene. Their debut album featured a standout track called "Crazy On You." This song is a rock anthem that you can still hear on the radio today. It's a unique and powerful track with Ann Wilson's soaring, passionate vocals that are hard to match. Nancy Wilson (Ann's sister) brought a classical guitar intro to the song, making it even more distinctive, and let's not forget the iconic riff from Roger Fisher that still gives me the chills!</p>
+
+                <p>It carries a profound message about that particular time in history, but on a broader level, it's another example of human nature and our tendency to think the world is coming to an end. Heart wrote the song during the tumultuous times they were living in 1975 ("The Story Behind the Song"). Ann Wilson mentioned in a separate interview that they indeed thought that the world was going to end. She explained that "back then we thought the world was really messed up... This was the end of the world. This was close to the apocalypse... It was very stressful when you're in your 20s and you don't see a good future" (Wilson).</p>
+
+                <p>The sentiment expressed in the song has been echoed throughout history. Whether it was 1942, 1966, 1975, or 2025, there's always a sense that things have never been worse. However, this thought is misguided. As President Hunter said, "I reassure you that things have been worse and they will always get better."</p>
+
+                <h2>A Broader View of History</h2>
+
+                <p>I recognize that I've focused on many U.S.-centric historical examples and covered only a few periods from the 20th century. However, if we broaden our view to include more diverse geographies and time frames, my point becomes even stronger.</p>
+
+                <p>Consider this: for most of humanity's history, things were quite awful. Death and disease were as common as housecats are today. Violence, on both large and small scales, was rampant. The chances of being murdered, killed by disease, orphaned, abused, raped, pillaged, or experiencing any other terrible fate were much higher for our ancestors. Deaths from natural disasters, malnutrition, and permanent poverty were also more common. These hardships were the norm for thousands of years. How blessed are we to be born and living now, in an era of unprecedented peace, wealth, and health?</p>
+
+                <p>When we consider all the people who have lived on Earth at any given time and in any given place, I can't help but think, "I'm so glad to be alive now!" From a big-picture perspective, things are pretty great. I'm honestly a little jealous of my kids because they were born later than I, and they will see even more of the bright future of the fullness of times.</p>
+
+                <p>Let me clarify that I am not ignorant of the major problems facing the world today. There are indeed significant issues that will require diligent individual and collective efforts and faith to solve, but they can indeed be solved! I hope I can help work on fixing these problems in some way, but overall, I'm grateful to be alive now, more than at any other time.</p>
+
+                <p>President Hunter said,</p>
+
+                <blockquote>
+                    <p>I don't believe we can wake up in the morning and simply by drawing a big 'happy face' on the chalkboard believe that is going to take care of the world's difficulties. But if our faith and hope is anchored in Christ, and in his teachings, commandments, and promises, then we are able to count on something truly remarkable, genuinely miraculous...</p>
+                    <span class="citation">(Hunter)</span>
+                </blockquote>
+
+                <p>Joseph Smith, a man who endured tremendous difficulties in his own life, echoed this sentiment:</p>
+
+                <blockquote>
+                    <p>.....the moment upon which prophets, priests and kings [in ages past] have dwelt with peculiar delight; [all these ancient witnesses for God] have looked forward with joyful anticipation to the day in which we live; and fired with heavenly and joyful anticipations they have sung and written and prophesied of this our day; ... we are the favored people that God has [chosen] to bring about the Latter-day glory.</p>
+                    <span class="citation">(Smith, History of the Church 609–10)</span>
+                </blockquote>
+                
+                
+                                <h2>The Words of Living Leaders</h2>
+
+                <p>Now, I've shared a lot about President Hunter's speech and included my own commentary, but I want to point out that this sentiment isn't just a historical artifact. It is the consistent voice of current religious leadership. In recent addresses to the global community, these leaders have repeated this theme with the quotes below:</p>
+
+                <blockquote>
+                    <p>"Our goal should be to live optimistically on the sunny side of the street."</p>
+                    <span class="citation">(Cook)</span>
+                </blockquote>
+
+                <blockquote>
+                    <p>"When President Nelson speaks about the Second Coming, it is always with joyful optimism."</p>
+                    <span class="citation">(Renlund)</span>
+                </blockquote>
+
+                <blockquote>
+                    <p>"We look to the future with enthusiasm."</p>
+                    <span class="citation">(Nelson, "Becoming Exemplary Latter-day Saints")</span>
+                </blockquote>
+
+                <p>During the 2020 global pandemic, President Nelson spoke about "the optimism about the future....the Lord wants you to feel." He also commented that "We live in a glorious age" (Nelson, "A New Normal"). He expanded on this idea in a separate address, given in the same time period:</p>
+
+                <blockquote>
+                    <p>The future will be glorious for those who are prepared and who continue to prepare to be instruments in the Lord's hands. Admittedly, the Lord has spoken of our day in sobering terms. He warned that in our day "men's hearts [would fail] them" and that even the very elect would be at risk of being deceived. He told the Prophet Joseph Smith that "peace [would] be taken from the earth" and calamities would befall mankind. Yet the Lord has also provided a vision of how remarkable this dispensation is. He inspired the Prophet Joseph Smith to declare that "the work of ... these last days, is one of vast magnitude... Its glories are past description, and its grandeur unsurpassable."</p>
+                    <span class="citation">(Nelson, "Embrace the Future with Faith")</span>
+                </blockquote>
+
+                <p>In this same address, he emphasized that "Life without God is a life filled with fear. Life with God is a life filled with peace." He concluded by saying "We have so much to look forward to! I am not saying that the days ahead will be easy, but I promise you that the future will be glorious for those who are prepared and who continue to prepare to be instruments in the Lord's hands."</p>
+
+                <p>More recently he said "As you continue to let God prevail in your life, I know that He is just as optimistic about your future as He has ever been." (Nelson, "What We Are Learning and Will Never Forget")</p>
+
+                <p>I want to follow President Nelson and his optimism for the present and the future. I think I've said all I need to for now. Let me end with a quote from Gordon B. Hinckley:</p>
+
+                <blockquote>
+                    <p>I see a wonderful future in a very uncertain world. If we will cling to our values, if we will build on our inheritance, if we will walk in obedience before the Lord, if we will simply live the gospel, we will be blessed in a magnificent and wonderful way. We will be looked upon as a peculiar people who have found the key to a peculiar happiness.</p>
+                    <span class="citation">(Hinckley)</span>
+                </blockquote>
+
+                <p>Let us all press on! We are living in the fullness of times.</p>
+
+                <div class="works-cited">
+                    <h3>Works Cited</h3>
+                    <ul>
+                        <li>Benson, Ezra Taft. "Fourteen Fundamentals in Following the Prophet." <em>BYU Speeches</em>, 26 Feb. 1980, speeches.byu.edu/talks/ezra-taft-benson/fourteen-fundamentals-following-prophet/.</li>
+                        
+                        <li>Cook, Quentin L. "The Atonement of Jesus Christ Provides the Ultimate Rescue." <em>General Conference</em>, Apr. 2025, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>Hinckley, Gordon B. "Look to the Future." <em>General Conference</em>, Oct. 1997, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>Hunter, Howard W. "An Anchor to the Souls of Men." <em>BYU Speeches</em>, 7 Feb. 1993, speeches.byu.edu/talks/howard-w-hunter/hope-anchor-souls-men/.</li>
+                        
+                        <li>Nelson, Russell M. "Embrace the Future with Faith." <em>General Conference</em>, Oct. 2020, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>---. "A New Normal." <em>General Conference</em>, Oct. 2020, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>---. "Becoming Exemplary Latter-day Saints." <em>General Conference</em>, Oct. 2018, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>---. "What We Are Learning and Will Never Forget." <em>General Conference</em>, Apr. 2021, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>Renlund, Dale G. "Personal Preparation To Meet The Savior." <em>General Conference</em>, Apr. 2025, The Church of Jesus Christ of Latter-day Saints, churchofjesuschrist.org.</li>
+                        
+                        <li>Romney, Marion G. "General Conference." <em>General Conference</em>, 1966, The Church of Jesus Christ of Latter-day Saints, pp. 53–54.</li>
+                        
+                        <li>Smith, Joseph F. "General Conference." <em>General Conference</em>, Oct. 1905, The Church of Jesus Christ of Latter-day Saints, pp. 5–6.</li>
+                        
+                        <li>Smith, Joseph. <em>History of the Church</em>. Vol. 4, Deseret Book, 1904, pp. 609–10.</li>
+                        
+                        <li>"The Story Behind the Song: Crazy On You by Heart." <em>Louder Sound</em>, www.loudersound.com/features/the-story-behind-the-song-crazy-on-you-by-heart.</li>
+                        
+                        <li>Wilson, Ann. "The UNCUT Interview: Ann Wilson of Heart | Professor of Rock." <em>YouTube</em>, uploaded by Professor of Rock, 13 Dec. 2025, www.youtube.com/watch?v=IZ2VzJLGTcI.</li>
+                        
+                        <li>Widtsoe, John A. "General Conference." <em>General Conference</em>, Apr. 1942, The Church of Jesus Christ of Latter-day Saints, p. 34.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
